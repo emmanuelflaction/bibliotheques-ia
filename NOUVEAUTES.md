@@ -1,5 +1,12 @@
 # Nouveautés
 
+## 29 novembre 2026 (Composer une séquence)
+
+- Formulaire : champ facultatif « Temps prévu », transmis à l'IA (« Temps prévu : … ») ; dans l'exemple des fractions : « trois semaines, deux périodes par semaine », déjà indiqué dans « Le besoin » mais jusqu'ici absent de la demande.
+- Demande à l'IA, premier temps : l'IA indique d'abord ce qu'elle suppose sur la classe sans que l'enseignant·e l'ait précisé (acquis des élèves, durée, habitudes de travail, matériel disponible), pour confirmation ou correction, avant de présenter le plan. La distinction finale entre ce qui a été indiqué, ce qui est supposé et ce qui reste à vérifier est maintenue.
+- Demande à l'IA, premier temps : l'IA signale aussi les étapes où l'organisation à expliquer (règles, groupes, matériel, transitions) pèse plus que la notion travaillée. Transpose à la séquence le critère de la grille des jeux « Le temps passé à apprendre est plus long que le temps passé à attendre ou à gérer le matériel ». Les cinq critères de l'écosystème sont inchangés.
+- Exemple commenté : « Temps prévu » dans les informations minimales ; « Ce qu'il faut attendre » mentionne les suppositions de l'IA ; contrôle ajouté avant la classe : pouvoir dire, sans relire la réponse de l'IA, pourquoi chaque ressource est là et ce qu'elle passe à la suivante.
+
 ## 23 novembre 2026 (menu et Repères pédagogiques)
 
 - Menu : les mots principaux sont alignés sur une même ligne, les mots secondaires (« une ressource », « pédagogiques ») en dessous, à toutes les largeurs.
