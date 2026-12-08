@@ -906,8 +906,10 @@ Les gabarits J décrivent les **pièces imprimées** d'un jeu (dominos, cartes, 
 | MP-J-12 | **Repères de coupe** : toute planche à découper porte des **repères de coupe au bord de la feuille**, pour la coupe au massicot : un trait fin (0,5 pt, noir, environ 0,45 cm de long) dans le prolongement de **chaque** ligne de coupe — en haut et en bas pour les coupes verticales, à gauche et à droite pour les coupes horizontales —, séparé de la planche par environ 0,25 cm et à au moins 0,5 cm du bord de la feuille (zone imprimable). Les pointillés restent pour la coupe aux ciseaux (MP-J-05). La mention de la planche se place dans la marge du haut, sans toucher les repères. (révision du 19.11.2026) | DOIT |
 | MP-J-13 | **Choix présenté** : avant de produire un jeu, et chaque fois que l'enseignant·e demande quelles sont les possibilités, l'IA **montre le panorama des jeux** (image produite par `panorama_jeux`, Annexe I-C ; même image dans la page web du guide et dans le fichier « Panorama des jeux » de la boîte à outils). **Le panorama ne contient que des miniatures tirées des documents réels** — la page elle-même, réduite, du modèle Word ou de la planche prête à imprimer : l'enseignant·e obtient ce qu'il ou elle voit ; un gabarit sans document n'y figure qu'en liste, sans image, et l'IA ne dessine jamais de schéma à la place (20.11.2026). Elle présente ensuite en une ligne chacun les deux ou trois gabarits qui conviennent à la demande, donne sa recommandation et **attend le choix**. Pour un gabarit à variantes (formes J5-a à J5-d, variantes de J2, J3 et J4), elle présente les variantes de la même façon. Quand le degré est connu, elle montre la page de miniatures de la tranche d'âge (`miniatures_tranche`), avec le nombre de pièces ou de cases de chaque format. Si elle ne peut ni exécuter le code ni afficher une image, elle donne la liste des noms des jeux et renvoie au fichier. Dans ce qu'elle présente à l'enseignant·e, elle désigne chaque jeu ou exercice par son nom, sans code ; les panoramas et les mentions de planche ne portent pas de code (21.11.2026). Quand un **modèle Word à remplir** ou une **planche prête à imprimer** existe pour le gabarit retenu (liste à la fin du § 3.8), elle le signale. Pour une fiche, quand l'enseignant·e demande quels exercices sont possibles, elle montre de la même façon le **panorama des exercices** (`panorama_exercices`, gabarits G1 à G23 ; fichier « Panorama des exercices » de la boîte à outils). Exception : l'enseignant·e a déjà nommé le gabarit ou la forme. (19.11.2026) | DOIT |
 | MP-J-14 | **Carte tirée, dos neutre** : une carte que l'élève tire d'une pioche ou reçoit face cachée (carte-défi d'un plateau, carte d'appel, carte de memory) a un **dos neutre et identique** : ni réponse ni indice au verso, parce que l'élève verrait la réponse avant de répondre. Chaque carte porte un numéro ; le contrôle passe par une **feuille de solutions numérotée** par lot, tenue par un·e camarade ou retournée sur la table. **Avant de produire les cartes, l'IA pose deux questions** : (1) dos **à motif** ou dos **blanc** ? (2) **avec une mention personnelle** au dos — par exemple le nom du jeu, ou une catégorie de cartes : « Défi », « Bonus », « Malus », « Chance » — ou **sans** ? Sans réponse, elle retient le dos à motif sans mention et le signale. **Dos à motif** (`dos_a_motif`), comme celui d'une carte à jouer : des lignes fines (losanges, carreaux ou vagues) remplissent un cadre aux angles arrondis, tracé d'un trait fin à environ 3 mm du bord de la carte ; la marge reste blanche. Le motif est le même sur toutes les cartes du jeu, il gêne la lecture par transparence et donne son unité au jeu ; un motif différent par jeu permet de trier des jeux mélangés. **Dos blanc** : rien n'est imprimé au verso ; à réserver à un papier assez épais pour que le recto ne se lise pas par transparence. **Mention personnelle** : la même sur toutes les cartes d'une pile, en gras dans un cartouche gris au centre de la carte (paramètre `texte`) ; jamais une mention qui distingue deux cartes d'une même pile ; plusieurs catégories donnent plusieurs piles, donc une planche par catégorie. Le cadre rend visible un décalage du recto-verso : essai d'impression avant de tirer tout le jeu (V13). Le verso-réponse reste réservé aux cartes que l'élève tient lui-même, question vers lui (J4, J14), et à la carte à pinces (J10). (19.11.2026) **Liseré** : chaque carte d'un jeu de cartes porte un cadre à coins arrondis, tracé à 3 mm du trait de coupe ; la teinte de la carte s'arrête au cadre et la marge reste blanche, comme sur une carte à jouer. Les modèles Word de la boîte à outils le portent déjà : pour un jeu de cartes en .docx, partir du modèle plutôt que d'un tableau neuf, qui ne le porte pas. En PDF, `planche_pdf(..., lisere=True)`, `cartes_categories` et `cartes_mots_interdits` le tracent (`lisere_cartes`) ; sans modèle Word, produire la planche de cartes en PDF. Pas de liseré sur un domino, un puzzle ou une tuile. (21.11.2026) | DOIT ; le liseré et le motif du dos sont des conventions (priorité 5) |
+| MP-J-15 | **Item de conjugaison** : sur une case, une carte, un carton ou un appel, l'item s'écrit **verbe à l'infinitif, puis pronom entre parenthèses** : « aller (vous) », « finir (nous) » ; sur deux lignes quand la place manque, le verbe en gras, le pronom en dessous. Jamais « vous aller », « vous (aller) » ni « vous + aller ». **Exception** : la moitié question d'un domino (J1) garde la forme « nous (finir) ». (8.12.2026, à la demande de l'auteur) | DOIT |
+| MP-J-16 | **Numéro à part** : sur un plateau dont les cases portent un contenu (verbe, calcul, mot), le **numéro de la case est séparé du contenu** : en petit, dans une pastille au coin de la case, du côté large (dans un virage, jamais du côté étroit), en haut à gauche ; jamais sur la même ligne que le contenu, ni empilé au-dessus de lui au centre de la case. Une case sans contenu porte son numéro seul, au centre ; Départ et Arrivée s'écrivent en mots, sans numéro. Fonctions : paramètre `contenus` de `plateau_parcours` (J5), `_numero_a_part`. (8.12.2026, à la demande de l'auteur) | DOIT |
 
-*MP-J-09 précise MP-O-12 pour le matériel de groupe (inférence de conception, conforme au test du 30.10.2026). MP-J-10 répond au défaut de G12-b (étiquettes plus grandes que les cases) relevé par la revue indépendante du 2.11.2026. MP-J-11 et MP-J-12 répondent à la demande de l'auteur du 19.11.2026 : planches qui laissaient le bas de la page vide, absence de repères pour le massicot ; règles appliquées au memory des consignes (19.11.2026, rendu PDF contrôlé, non testé en classe). MP-J-13 répond à sa demande du même jour : l'enseignant·e ne connaît pas les possibilités tant que l'IA ne les montre pas. MP-J-07 a été complété le 22.11.2026 à la demande de l'auteur (précision de la règle, réponse écrite ou épelée), et chaque jeu a reçu une ligne « Fait apprendre si… / N'apprend rien si… » : inférences de conception, non testées en classe.*
+*MP-J-09 précise MP-O-12 pour le matériel de groupe (inférence de conception, conforme au test du 30.10.2026). MP-J-10 répond au défaut de G12-b (étiquettes plus grandes que les cases) relevé par la revue indépendante du 2.11.2026. MP-J-11 et MP-J-12 répondent à la demande de l'auteur du 19.11.2026 : planches qui laissaient le bas de la page vide, absence de repères pour le massicot ; règles appliquées au memory des consignes (19.11.2026, rendu PDF contrôlé, non testé en classe). MP-J-13 répond à sa demande du même jour : l'enseignant·e ne connaît pas les possibilités tant que l'IA ne les montre pas. MP-J-07 a été complété le 22.11.2026 à la demande de l'auteur (précision de la règle, réponse écrite ou épelée), et chaque jeu a reçu une ligne « Fait apprendre si… / N'apprend rien si… » : inférences de conception, non testées en classe. MP-J-15 et MP-J-16 répondent à la demande de l'auteur du 8.12.2026, à propos d'un plateau de jeu de l'oie où le numéro, le pronom et le verbe s'empilaient au centre de la case (« 16 / vous / aller ») ; rendu PDF contrôlé pour les cinq formes de J5 et les trois tranches d'âge, non testé en classe.*
 
 ### J1 — Domino-boucle (testé)
 
@@ -972,7 +974,7 @@ Les gabarits J décrivent les **pièces imprimées** d'un jeu (dominos, cartes, 
 - **J5-d — Circuit** (redessiné le 8.12.2026) : piste fermée à coins arrondis au bord de la page, comme un circuit de course ; flèche du sens de jeu dans la case Départ ; pioche et défausse au centre ; en 5P-8P : piste de 3,1 cm, 22 cases (Départ, 1 à 21) ; pour une partie en plusieurs tours ou à durée fixée.
 - **J5-e — Grande spirale** (nouvelle forme, 8.12.2026) : le grand jeu de l'oie : spirale rectangulaire à coins arrondis qui part du bord de la page et s'enroule jusqu'au centre, où se trouve l'Arrivée ; cases allongées ; en 5P-8P : ruban de 3 cm, cases d'environ 4 cm de long, 31 positions (Départ, 1 à 29, Arrivée au centre) ; en 9S-11S : 64 positions (Départ, 1 à 62, Arrivée = case 63), comme le jeu de l'oie traditionnel ; pioche et défausse posées à côté du plateau.
 - **Choix de la forme** (inférence de conception) : serpent ou chemin quand le sens du parcours doit se lire sans aide (cycle 1, début du cycle 2) : la queue et la tête, le pointillé et le drapeau le montrent ; escargot pour un jeu de l'oie dont la pioche et la défausse restent sur le plateau ; grande spirale pour un jeu de l'oie sur toute la page ou à beaucoup de cases (cycle 3) ; circuit quand la partie ne doit pas se terminer par un « premier arrivé ». Sans indication de l'enseignant·e, l'IA propose l'escargot pour un « jeu de l'oie » et le serpent dans les autres cas, et le signale ; elle montre les cinq formes (MP-J-13) quand l'enseignant·e demande les possibilités.
-- **Pièce** : plateau d'une page ; Départ et Arrivée écrits en mots, autres cases numérotées (22 pt, gras) ; plus petite dimension d'une case, mesurée sur la ligne médiane du ruban : 2,5 cm au moins, pour qu'un pion y tienne (dans un virage, le bord intérieur d'une case est plus court : le pion se pose au milieu) ; cases spéciales grisées **et** au numéro entouré (jamais la teinte seule, MP-C-05), leur effet est écrit dans la règle ; cartes-défis au format J2 (6,2 × 6,6 cm) ou J4, plutôt que du texte dans les cases.
+- **Pièce** : plateau d'une page ; Départ et Arrivée écrits en mots, autres cases numérotées (22 pt, gras) ; plus petite dimension d'une case, mesurée sur la ligne médiane du ruban : 2,5 cm au moins, pour qu'un pion y tienne (dans un virage, le bord intérieur d'une case est plus court : le pion se pose au milieu) ; cases spéciales grisées **et** au numéro entouré (jamais la teinte seule, MP-C-05), leur effet est écrit dans la règle ; cartes-défis au format J2 (6,2 × 6,6 cm) ou J4, plutôt que du texte dans les cases. Si l'enseignant·e veut le contenu dans les cases (paramètre `contenus`), le numéro passe dans une pastille au coin de la case (MP-J-16) et le contenu s'écrit au centre, en gras ; conjugaison : « aller (vous) », sur deux lignes (MP-J-15) ; une case spéciale porte son effet en mots (« Recule de 2 »).
 - **Disposition** : A4 portrait, mention dans la marge du haut ; rien à découper, donc aucun repère de coupe ; cases d'accueil des cartes (escargot, circuit) : carte + 0,5 cm par côté (7,2 × 7,6 cm, MP-J-10) ; dé et pions : matériel de classe. Agrandissement en A3 à l'impression (141 %) pour un groupe de quatre : inférence de conception.
 - **Zone de réponse** : aucune sur le plateau.
 - **Items** : 12 à 24 cartes-défis ; une seule réponse correcte par carte ; cartes numérotées, à dos neutre : à motif encadré ou blanc, avec ou sans mention au dos (nom du jeu, catégorie de la pile : « Défi », « Bonus », « Malus », « Chance »), selon la réponse de l'enseignant·e aux deux questions de MP-J-14 : jamais de réponse au verso, l'élève la verrait en tirant la carte (MP-J-14) ; solutions sur une feuille numérotée par lot (MP-J-04).
@@ -980,7 +982,7 @@ Les gabarits J décrivent les **pièces imprimées** d'un jeu (dominos, cartes, 
 - **Recette** : R11 : `plateau_parcours(base, forme, titre, speciales)` écrit le plateau en PDF et en SVG à l'échelle 1 ; il s'imprime tel quel ou s'insère dans le dossier de jeu (`inserer_image`). L'ancien plateau en tableau (6 × 8 cases de 2,5 cm, R8 adaptée) est retiré ; le serpent et le circuit de cases carrées alignées (19.11.2026), qui ressemblaient encore à un tableau, sont remplacés le 8.12.2026 par des rubans à virages arrondis.
 - **Vigilance** : le hasard ne doit pas dominer : une réponse juste fait avancer ; les cases « piège » ne portent aucune information sur la notion ; quatre cases spéciales au plus par plateau (inférence de conception) ; au cycle 1, suivre du doigt le parcours avec les élèves avant de jouer.
 - **Interdits** : plateau présenté comme un tableau ou une grille pleine, ou fait de rangées de cases carrées alignées en colonnes ; virage à angle droit ; parcours dont le sens ne se lit pas (cases qui se suivent sans se toucher ni être reliées) ; case spéciale signalée par la seule teinte.
-- **Statut** : les cinq formes ont été produites en PDF, en noir et blanc et en couleur, pour les trois tranches d'âge, et regardées le 8.12.2026 (nombre et dimensions des cases calculés par la fonction ; police de remplacement Liberation Sans pour l'essai) ; non imprimées, non testées en classe.
+- **Statut** : les cinq formes ont été produites en PDF, en noir et blanc et en couleur, pour les trois tranches d'âge, et regardées le 8.12.2026 (nombre et dimensions des cases calculés par la fonction ; police de remplacement Liberation Sans pour l'essai) ; contenu dans les cases (`contenus`) essayé le même jour sur les cinq formes et les trois tranches (verbes et pronoms, deux cases spéciales), rendu regardé ; non imprimées, non testées en classe.
 
 ### J6 — Dé à monter (révision du 19.11.2026 : grand ou petit ; rendu contrôlé, montage non réalisé)
 
@@ -998,7 +1000,7 @@ Les gabarits J décrivent les **pièces imprimées** d'un jeu (dominos, cartes, 
 ### J7 — Loto (testé sur rendu)
 
 - **Usage** : réactiver un répertoire : on entend ou on lit, on couvre (TR33, BDRP-D1).
-- **Fait apprendre si** il faut calculer, conjuguer ou traduire ce qu'on entend avant de couvrir ; si deux formes se prononcent de la même façon (chante, chantent), l'appel donne la question (ils + chanter), jamais la forme. **N'apprend rien si** il suffit de reconnaître une forme identique à celle annoncée. (À reprendre dans « En bref », § 4.3.)
+- **Fait apprendre si** il faut calculer, conjuguer ou traduire ce qu'on entend avant de couvrir ; si deux formes se prononcent de la même façon (chante, chantent), l'appel donne la question, « chanter (ils) » (MP-J-15), jamais la forme. **N'apprend rien si** il suffit de reconnaître une forme identique à celle annoncée. (À reprendre dans « En bref », § 4.3.)
 - **Pièce** : carton de 7,5 × 5 cm, à 6 cases de 2,5 cm ; 8 cartons par planche. Cartes d'appel de 5 × 2,5 cm. Depuis le 19.11.2026 (MP-J-11, MP-J-12) : carton de 9,3 × 6,6 cm, à 6 cases de 3,1 × 3,3 cm, 2 × 4 cartons par planche ; cartes d'appel de 6,2 × 3,3 cm, 3 × 8 par planche ; repères de coupe au bord de la feuille ; dimensions calculées, non rendues.
 - **Items** : 12 éléments, chacun sur 4 cartons (calculé : 8 × 6 / 12).
 - **Hauteur** : 0,9 + 4 × 5 = 20,9 cm (calculé ; 20,0 cm de tracé mesurés). Depuis le 19.11.2026 : 4 × 6,6 = 26,4 cm (calculé).
@@ -2426,7 +2428,7 @@ Une réduction progressive est possible au cours du cycle.
 | MP-I-05 | Image générée par IA destinée à l'élève : aucun texte produit par le générateur dans l'image (souvent fautif ou inexistant) ; le texte est ajouté dans le document, puis relu (V10). Ni logo, ni marque, ni personne réelle reconnaissable. | DOIT |
 | MP-CC-11 | Par défaut, aucune forme écrite fautive ou inexistante dans un support destiné à l'élève (consignes, exemples, items, distracteurs, banques de mots, phrases à corriger) ; alternatives au § 3.7 ; exception encadrée, sur décision de l'enseignant·e, dès la 5P, pour une analyse d'erreurs (quatre conditions, § 3.7) ; relecture orthographique avant livraison (V10). | DOIT |
 | MP-V-03 | Statut des informations : vérifié dans la session (avec la source) / non vérifié / inférence de conception. | DEVRAIT |
-| MP-J-01 à MP-J-13 | Règles communes aux jeux imprimés : choix présenté avec le panorama des jeux (MP-J-13) ; surface de la planche et repères de coupe (MP-J-11, MP-J-12) ; unicité, aucun indice non visé, ordre mélangé, autocorrection, traits de coupe, aucun repère de niveau, règle en étapes avec exemple hors lot, carte-mémoire pour vérifier, en-tête, case d'accueil ≥ pièce mobile + 0,5 cm par côté (voir § 3.8). (v7 ; MP-J-10 : révision du 2.11.2026, suite) | DOIT / DEVRAIT |
+| MP-J-01 à MP-J-16 | Règles communes aux jeux imprimés : choix présenté avec le panorama des jeux (MP-J-13) ; item de conjugaison « aller (vous) », sauf la moitié question d'un domino (MP-J-15) ; numéro d'une case séparé de son contenu (MP-J-16) ; surface de la planche et repères de coupe (MP-J-11, MP-J-12) ; unicité, aucun indice non visé, ordre mélangé, autocorrection, traits de coupe, aucun repère de niveau, règle en étapes avec exemple hors lot, carte-mémoire pour vérifier, en-tête, case d'accueil ≥ pièce mobile + 0,5 cm par côté (voir § 3.8). (v7 ; MP-J-10 : révision du 2.11.2026, suite) | DOIT / DEVRAIT |
 | MP-F-07 | Format A3 admis pour les affiches lues à distance (TR17 à TR22) ; paramètres du § 2.5 ; dérogation explicite à MP-F-01. (v7.2) | PEUT |
 | MP-T-08 | Toute police scolaire est déclarée, installée et vérifiée sur le rendu ; sinon, repli libre annoncé. (v7.2, constat T4 du balayage BDRP) | DOIT |
 | MP-T-09 | TrueRomande n'est jamais utilisée pour du texte composé automatiquement ; l'écriture liée est composée en GE Typo Libre (R10). (v7.2) | DOIT |
@@ -3743,15 +3745,15 @@ def verifier_imagier(reperes, mots, articles=('der', 'die', 'das', 'le', 'la', '
 
 #### 19 novembre 2026, revu le 8 décembre 2026 : J5, plateaux de parcours (serpent, escargot, chemin, circuit, grande spirale)
 
-`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, jamais en tableau : `'serpent'` (ruban de cases en lacets à virages arrondis, queue au Départ, tête à l'Arrivée), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes le long d'un chemin ondulé, drapeau à l'Arrivée), `'circuit'` (piste fermée à coins arrondis, pioche et défausse au centre) ou `'spirale'` (grande spirale à coins arrondis jusqu'à l'Arrivée, au centre). Le serpent, le circuit et la spirale sont des rubans tracés le long d'une ligne médiane (`_bande`) : bords en trait épais, cases de même longueur séparées par un trait fin, perpendiculaire au ruban ; le nombre de cases découle de la longueur visée (`long_mm`) ou du nombre imposé (`cases`, spirale). La fonction refuse une case de moins de 2,5 cm, des virages trop serrés, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case, mesurée sur la ligne médiane. Le bloc se place à la fin du module, après `verifier_case_piece`.
+`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, jamais en tableau : `'serpent'` (ruban de cases en lacets à virages arrondis, queue au Départ, tête à l'Arrivée), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes le long d'un chemin ondulé, drapeau à l'Arrivée), `'circuit'` (piste fermée à coins arrondis, pioche et défausse au centre) ou `'spirale'` (grande spirale à coins arrondis jusqu'à l'Arrivée, au centre). Le serpent, le circuit et la spirale sont des rubans tracés le long d'une ligne médiane (`_bande`) : bords en trait épais, cases de même longueur séparées par un trait fin, perpendiculaire au ruban ; le nombre de cases découle de la longueur visée (`long_mm`) ou du nombre imposé (`cases`, spirale). Avec `contenus` ({numéro de case : texte}), le numéro passe dans une pastille au coin de la case (`_numero_a_part`, MP-J-16) et le texte s'écrit au centre (`_texte_case` : « aller (vous) » sur deux lignes, verbe en gras, MP-J-15). La fonction refuse une case de moins de 2,5 cm, des virages trop serrés, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case, mesurée sur la ligne médiane. Le bloc se place à la fin du module, après `verifier_case_piece`.
 
 **Test (19.11.2026)** : quatre plateaux produits et regardés sur le rendu PDF : serpent 34 cases (29,3 mm), escargot 27 cases (25,0 mm), chemin 34 cases (27,0 mm), circuit 24 cases (31,0 mm) ; essai fait avec la police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
 
-**Test (8.12.2026)** : demande de l'auteur : le serpent et le circuit ressemblaient encore à un tableau (cases carrées alignées en colonnes). Quinze plateaux produits (cinq formes, trois tranches d'âge), en noir et blanc et en couleur, et regardés sur le rendu PDF ; en 5P-8P : serpent 30 cases (29 mm), escargot 27 cases (25 mm), chemin 30 cases (27 mm), circuit 22 cases (31 mm), grande spirale 31 positions (30 mm) ; tout le dessin reste dans la page, à 0,9 cm au moins du bord de la feuille ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
+**Test (8.12.2026)** : demande de l'auteur : le serpent et le circuit ressemblaient encore à un tableau (cases carrées alignées en colonnes). Quinze plateaux produits (cinq formes, trois tranches d'âge), en noir et blanc et en couleur, et regardés sur le rendu PDF ; en 5P-8P : serpent 30 cases (29 mm), escargot 27 cases (25 mm), chemin 30 cases (27 mm), circuit 22 cases (31 mm), grande spirale 31 positions (30 mm) ; tout le dessin reste dans la page, à 0,9 cm au moins du bord de la feuille ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe. **Suite (8.12.2026)** : option `contenus` essayée sur les cinq formes et les trois tranches, avec des verbes et leurs pronoms et deux cases spéciales : numéros dans une pastille, du côté large de chaque case, sans chevauchement visible ; contenu de 9 à 19 pt selon la tranche.
 
 ```
 # ---------- J5 : plateaux de parcours (19.11.2026 ; serpent, chemin et circuit redessinés, spirale ajoutée le 8.12.2026) ----------
-import bisect
+import bisect, re
 PLATEAU_MM = (12.0, 16.5, 186.0, 264.0)        # x0, y0, largeur, hauteur : surface utile A4 portrait (MP-J-11)
 CASE_MIN_MM = 25.0                             # plus petite dimension d'une case : un pion y tient
 CARTE_DEFI_MM = (62.0, 66.0)                   # carte-défi au format J2
@@ -3804,12 +3806,45 @@ def _fleche(d, x, y, tx, ty, long, ep=0.8):
     d.ligne([a, b], ep=ep)
     d.ligne([(b[0] - k * (tx - 0.6 * ty), b[1] - k * (ty + 0.6 * tx)), b, (b[0] - k * (tx + 0.6 * ty), b[1] - k * (ty - 0.6 * tx))], ep=ep)
 
-def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, arrivee=True):
+def _le_long(pts, m):
+    """Point situé à m mm du début de la ligne brisée pts."""
+    for a, b in zip(pts, pts[1:]):
+        l = math.hypot(b[0] - a[0], b[1] - a[1])
+        if l >= m: return a[0] + (b[0] - a[0]) * m / l, a[1] + (b[1] - a[1]) * m / l
+        m -= l
+    return pts[-1]
+
+def _numero_a_part(d, cotes, numero, r):
+    """Numéro d'une case qui porte un contenu (MP-J-16) : dans une pastille, au coin de la case, du côté large (le
+    côté étroit d'un virage est exclu), sur le plus haut des deux côtés, au coin de gauche. cotes : les deux bords
+    de la case, déjà rapprochés du centre de r + 2 mm. Renvoie la position de la pastille."""
+    choix = []
+    for c in cotes:
+        a, b = _le_long(c, r + 2), _le_long(c[::-1], r + 2)
+        choix.append((_longueur(c), min(a[1], b[1]), min((a, b), key=lambda p: p[0] + 2 * p[1])))
+    lmax = max(c[0] for c in choix); x, y = min((c for c in choix if c[0] >= 0.55 * lmax), key=lambda c: c[1])[2]
+    t = r * 2.8                                                         # environ 11 pt pour une pastille de 3,9 mm
+    d.cercle(x, y, r, ep=0.5, fond=(1, 1, 1)); d.texte(x, y + t * 0.125, str(numero), t, police='Arial')
+    return x, y
+
+def _texte_case(d, x, y, texte, taille_pt, largeur):
+    """Contenu d'une case, centré en (x, y). « aller (vous) » s'écrit sur deux lignes : le verbe à l'infinitif en
+    gras, puis le pronom entre parenthèses (MP-J-15). Un autre texte s'écrit en gras, une ligne par « / »."""
+    m = re.match(r'^(.+?)\s+(\([^)]*\))$', texte.strip())
+    lignes = ([(m.group(1), taille_pt, 'Arial-B'), (m.group(2), taille_pt * 0.88, 'Arial')] if m
+              else [(l.strip(), taille_pt, 'Arial-B') for l in texte.split('/')])
+    hauts = [t * 0.42 for _, t, _ in lignes]; yy = y - sum(hauts) / 2
+    for (l, t, p), hh in zip(lignes, hauts):
+        while d.largeur_texte(l, t, p) > largeur and t > 8: t -= 0.5
+        d.texte(x, yy + hh * 0.78, l, t, police=p); yy += hh
+
+def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, arrivee=True, contenus=None):
     """Ruban de n cases d'égale longueur le long de la ligne médiane axe (points en mm, environ 1 mm d'écart) :
     bords et extrémités en trait épais, séparation de deux cases qui se suivent en trait fin ; Départ et Arrivée
-    en mots, flèche du sens de jeu dans la case Départ. Renvoie (longueur d'une case sur la ligne médiane,
-    plus courte longueur d'un bord de case, centres des cases)."""
-    cum = _abscisses(axe); T = cum[-1]; pas = T / n; e = bande / 2
+    en mots, flèche du sens de jeu dans la case Départ. contenus : {numéro de case : texte} ; une case qui porte un
+    texte a son numéro à part, dans une pastille au coin (MP-J-16). Renvoie (longueur d'une case sur la ligne
+    médiane, plus courte longueur d'un bord de case, centres des cases)."""
+    cum = _abscisses(axe); T = cum[-1]; pas = T / n; e = bande / 2; contenus = contenus or {}
     bord = lambda s0, s1, k: [_decale(axe, cum, s0 + (s1 - s0) * j / max(2, int(s1 - s0)), k, boucle)
                               for j in range(max(2, int(s1 - s0)) + 1)]
     for i in sorted(speciales):
@@ -3823,6 +3858,12 @@ def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, ar
     centres = []
     for i in range(n):
         x, y = _pt(axe, cum, (i + 0.5) * pas); centres.append((x, y))
+        if contenus.get(i) and 0 < i < (n if boucle or not arrivee else n - 1):
+            r = max(3.0, min(4.2, bande * 0.14)); k = e - r - 2
+            px, py = _numero_a_part(d, [bord(i * pas, (i + 1) * pas, k), bord(i * pas, (i + 1) * pas, -k)], i, r)
+            u = math.hypot(x - px, y - py) or 1
+            _texte_case(d, x + (x - px) / u * 2, y + (y - py) / u * 2, contenus[i], taille_pt * 0.62, 0.84 * min(pas, bande))
+            continue
         if i == 0 and fleche:
             t = max(taille_pt * mots, 11); y -= t * 0.13
             tx, ty = _tangente(axe, cum, 0.5 * pas, boucle); _fleche(d, x, y + t * 0.32, tx, ty, min(pas, bande) * 0.4)
@@ -3930,7 +3971,7 @@ def _axe_spirale(bande, rayon, centre_min):
     return axe, rmin, centre
 
 def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, bande_mm=None, long_mm=None,
-                     diametre_mm=27.0, onde_mm=6.0, rayon_mm=None, cases=None, decor=True, taille_pt=22,
+                     diametre_mm=27.0, onde_mm=6.0, rayon_mm=None, cases=None, decor=True, taille_pt=22, contenus=None,
                      case_min_mm=CASE_MIN_MM, dessin=None):
     """J5 : plateau de parcours d'une page A4 portrait, sur toute la surface utile, jamais en tableau de cases.
     forme = 'serpent'  : ruban de cases en lacets à virages arrondis ; queue au Départ, tête à l'Arrivée (J5-a) ;
@@ -3943,6 +3984,8 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
     l'oie traditionnel) ; rayon_mm : rayon des coins (circuit, spirale) ; onde_mm : ondulation du chemin ;
     decor : queue et tête du serpent, drapeau du chemin.
     speciales : numéros des cases grisées au numéro entouré (« rejoue », « recule » : sens donné par la règle).
+    contenus : {numéro de case : texte}, seulement si l'enseignant·e veut le contenu dans les cases (sinon : cartes-défis) ;
+    le numéro passe alors dans une pastille au coin de la case (MP-J-16) ; conjugaison : « aller (vous) » (MP-J-15).
     case_min_mm : 25 par défaut ; 20 pour des jetons, au secondaire.
     dessin : si un Dessin est fourni, le plateau y est tracé et aucun fichier n'est écrit (miniatures).
     Écrit base.svg et base.pdf ; renvoie (chemin du PDF, nombre de cases, plus petite dimension d'une case en mm,
@@ -3953,14 +3996,14 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
         axe, R = _axe_lacets(rangs, bande_mm, q, t)
         assert R - bande_mm / 2 >= bande_mm * 0.25, 'serpent : virages trop serrés ; réduire rangs ou bande_mm'
         n = round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, fleche=not decor)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, fleche=not decor, contenus=contenus)
         if decor:
             cum = _abscisses(axe); _queue(d, axe, cum, bande_mm, q * 0.95); _tete(d, axe, cum, bande_mm, t * 0.78)
         mini = min(bande_mm, pas)
     elif forme == 'circuit':
         bande_mm = bande_mm or 31.0; rayon_mm = rayon_mm or max(bande_mm * 1.6, 55.0); long_mm = long_mm or bande_mm
         axe = _axe_circuit(bande_mm, rayon_mm); n = round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, boucle=True)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, boucle=True, contenus=contenus)
         lg, hg = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10; li, hi = L - 2 * bande_mm, H - 2 * bande_mm
         e = (hi - 2 * hg) / 3
         assert e >= 5 and li >= lg + 10, 'circuit : centre trop petit pour les deux piles'
@@ -3973,7 +4016,7 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
         axe, rmin, (xc, yc, lc, hc) = _axe_spirale(bande_mm, rayon_mm, centre_min)
         assert rmin - bande_mm / 2 >= 2, 'spirale : virage intérieur trop serré ; augmenter rayon_mm'
         n = cases - 1 if cases else round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, arrivee=False)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, arrivee=False, contenus=contenus)
         d.texte(xc + lc / 2, yc + hc / 2 + ta * 0.125, 'Arrivée', ta, police='Arial-B')
         mini = min(bande_mm, pas); n += 1                                   # Arrivée : le centre de la spirale
     elif forme == 'escargot':
@@ -4002,6 +4045,12 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
             d.ligne([pt(rext(t), t), pt(rext(t) - bande_mm, t)], ep=1.4 if i in (0, n) else 0.35)
         for i in range(n):
             t = (coupes[i] + coupes[i + 1]) / 2; x, y = pt(rext(t) - bande_mm / 2, t)
+            if (contenus or {}).get(i) and i > 0:                           # numéro à part, contenu au centre (MP-J-16)
+                r = max(3.0, min(4.2, bande_mm * 0.14)); arc = [coupes[i] + (coupes[i + 1] - coupes[i]) * k / 20 for k in range(21)]
+                px, py = _numero_a_part(d, [[pt(rext(a) - r - 2, a) for a in arc], [pt(rext(a) - bande_mm + r + 2, a) for a in arc]], i, r)
+                u = math.hypot(x - px, y - py) or 1
+                _texte_case(d, x + (x - px) / u * 2, y + (y - py) / u * 2, contenus[i], taille_pt * 0.62, 0.84 * min(bande_mm, long_mm))
+                continue
             _mot_ou_numero(d, x, y, i, n + 1, False, taille_pt, i in speciales)
         d.texte(cx, cy + 2 + taille_pt * 0.1, 'Arrivée', max(16, taille_pt * 1.2), police='Arial-B')
         _logement(d, x0, y0, 'Pioche'); _logement(d, x0 + L - lg, y0, 'Défausse')
@@ -4022,6 +4071,11 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
             d.cercle(x, y, r, ep=1.2, fond=(0.85, 0.85, 0.85) if i in speciales else (1, 1, 1))
             if i in (0, n - 1):
                 d.cercle(x, y, r - 1.4, ep=0.5)
+            if (contenus or {}).get(i) and 0 < i < n - 1:                   # contenu dans la case, numéro à part (MP-J-16)
+                rp = max(3.0, min(4.2, diametre_mm * 0.14)); px, py = x - r * 0.72, y - r * 0.72
+                _texte_case(d, x, y + 1.5, contenus[i], taille_pt * 0.55, 0.78 * diametre_mm)
+                d.cercle(px, py, rp, ep=0.5, fond=(1, 1, 1)); d.texte(px, py + rp * 2.8 * 0.125, str(i), rp * 2.8, police='Arial')
+                continue
             _mot_ou_numero(d, x, y, i, n, False, taille_pt * 0.9, i in speciales,
                            mots=min(0.8, 0.8 * (diametre_mm - 4) / d.largeur_texte('Arrivée', taille_pt * 0.9, 'Arial-B')))
         if decor:

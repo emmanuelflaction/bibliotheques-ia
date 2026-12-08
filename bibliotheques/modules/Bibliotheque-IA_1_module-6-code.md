@@ -1207,15 +1207,15 @@ def verifier_imagier(reperes, mots, articles=('der', 'die', 'das', 'le', 'la', '
 
 #### 19 novembre 2026, revu le 8 décembre 2026 : J5, plateaux de parcours (serpent, escargot, chemin, circuit, grande spirale)
 
-`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, jamais en tableau : `'serpent'` (ruban de cases en lacets à virages arrondis, queue au Départ, tête à l'Arrivée), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes le long d'un chemin ondulé, drapeau à l'Arrivée), `'circuit'` (piste fermée à coins arrondis, pioche et défausse au centre) ou `'spirale'` (grande spirale à coins arrondis jusqu'à l'Arrivée, au centre). Le serpent, le circuit et la spirale sont des rubans tracés le long d'une ligne médiane (`_bande`) : bords en trait épais, cases de même longueur séparées par un trait fin, perpendiculaire au ruban ; le nombre de cases découle de la longueur visée (`long_mm`) ou du nombre imposé (`cases`, spirale). La fonction refuse une case de moins de 2,5 cm, des virages trop serrés, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case, mesurée sur la ligne médiane. Le bloc se place à la fin du module, après `verifier_case_piece`.
+`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, jamais en tableau : `'serpent'` (ruban de cases en lacets à virages arrondis, queue au Départ, tête à l'Arrivée), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes le long d'un chemin ondulé, drapeau à l'Arrivée), `'circuit'` (piste fermée à coins arrondis, pioche et défausse au centre) ou `'spirale'` (grande spirale à coins arrondis jusqu'à l'Arrivée, au centre). Le serpent, le circuit et la spirale sont des rubans tracés le long d'une ligne médiane (`_bande`) : bords en trait épais, cases de même longueur séparées par un trait fin, perpendiculaire au ruban ; le nombre de cases découle de la longueur visée (`long_mm`) ou du nombre imposé (`cases`, spirale). Avec `contenus` ({numéro de case : texte}), le numéro passe dans une pastille au coin de la case (`_numero_a_part`, MP-J-16) et le texte s'écrit au centre (`_texte_case` : « aller (vous) » sur deux lignes, verbe en gras, MP-J-15). La fonction refuse une case de moins de 2,5 cm, des virages trop serrés, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case, mesurée sur la ligne médiane. Le bloc se place à la fin du module, après `verifier_case_piece`.
 
 **Test (19.11.2026)** : quatre plateaux produits et regardés sur le rendu PDF : serpent 34 cases (29,3 mm), escargot 27 cases (25,0 mm), chemin 34 cases (27,0 mm), circuit 24 cases (31,0 mm) ; essai fait avec la police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
 
-**Test (8.12.2026)** : demande de l'auteur : le serpent et le circuit ressemblaient encore à un tableau (cases carrées alignées en colonnes). Quinze plateaux produits (cinq formes, trois tranches d'âge), en noir et blanc et en couleur, et regardés sur le rendu PDF ; en 5P-8P : serpent 30 cases (29 mm), escargot 27 cases (25 mm), chemin 30 cases (27 mm), circuit 22 cases (31 mm), grande spirale 31 positions (30 mm) ; tout le dessin reste dans la page, à 0,9 cm au moins du bord de la feuille ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
+**Test (8.12.2026)** : demande de l'auteur : le serpent et le circuit ressemblaient encore à un tableau (cases carrées alignées en colonnes). Quinze plateaux produits (cinq formes, trois tranches d'âge), en noir et blanc et en couleur, et regardés sur le rendu PDF ; en 5P-8P : serpent 30 cases (29 mm), escargot 27 cases (25 mm), chemin 30 cases (27 mm), circuit 22 cases (31 mm), grande spirale 31 positions (30 mm) ; tout le dessin reste dans la page, à 0,9 cm au moins du bord de la feuille ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe. **Suite (8.12.2026)** : option `contenus` essayée sur les cinq formes et les trois tranches, avec des verbes et leurs pronoms et deux cases spéciales : numéros dans une pastille, du côté large de chaque case, sans chevauchement visible ; contenu de 9 à 19 pt selon la tranche.
 
 ```
 # ---------- J5 : plateaux de parcours (19.11.2026 ; serpent, chemin et circuit redessinés, spirale ajoutée le 8.12.2026) ----------
-import bisect
+import bisect, re
 PLATEAU_MM = (12.0, 16.5, 186.0, 264.0)        # x0, y0, largeur, hauteur : surface utile A4 portrait (MP-J-11)
 CASE_MIN_MM = 25.0                             # plus petite dimension d'une case : un pion y tient
 CARTE_DEFI_MM = (62.0, 66.0)                   # carte-défi au format J2
@@ -1268,12 +1268,45 @@ def _fleche(d, x, y, tx, ty, long, ep=0.8):
     d.ligne([a, b], ep=ep)
     d.ligne([(b[0] - k * (tx - 0.6 * ty), b[1] - k * (ty + 0.6 * tx)), b, (b[0] - k * (tx + 0.6 * ty), b[1] - k * (ty - 0.6 * tx))], ep=ep)
 
-def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, arrivee=True):
+def _le_long(pts, m):
+    """Point situé à m mm du début de la ligne brisée pts."""
+    for a, b in zip(pts, pts[1:]):
+        l = math.hypot(b[0] - a[0], b[1] - a[1])
+        if l >= m: return a[0] + (b[0] - a[0]) * m / l, a[1] + (b[1] - a[1]) * m / l
+        m -= l
+    return pts[-1]
+
+def _numero_a_part(d, cotes, numero, r):
+    """Numéro d'une case qui porte un contenu (MP-J-16) : dans une pastille, au coin de la case, du côté large (le
+    côté étroit d'un virage est exclu), sur le plus haut des deux côtés, au coin de gauche. cotes : les deux bords
+    de la case, déjà rapprochés du centre de r + 2 mm. Renvoie la position de la pastille."""
+    choix = []
+    for c in cotes:
+        a, b = _le_long(c, r + 2), _le_long(c[::-1], r + 2)
+        choix.append((_longueur(c), min(a[1], b[1]), min((a, b), key=lambda p: p[0] + 2 * p[1])))
+    lmax = max(c[0] for c in choix); x, y = min((c for c in choix if c[0] >= 0.55 * lmax), key=lambda c: c[1])[2]
+    t = r * 2.8                                                         # environ 11 pt pour une pastille de 3,9 mm
+    d.cercle(x, y, r, ep=0.5, fond=(1, 1, 1)); d.texte(x, y + t * 0.125, str(numero), t, police='Arial')
+    return x, y
+
+def _texte_case(d, x, y, texte, taille_pt, largeur):
+    """Contenu d'une case, centré en (x, y). « aller (vous) » s'écrit sur deux lignes : le verbe à l'infinitif en
+    gras, puis le pronom entre parenthèses (MP-J-15). Un autre texte s'écrit en gras, une ligne par « / »."""
+    m = re.match(r'^(.+?)\s+(\([^)]*\))$', texte.strip())
+    lignes = ([(m.group(1), taille_pt, 'Arial-B'), (m.group(2), taille_pt * 0.88, 'Arial')] if m
+              else [(l.strip(), taille_pt, 'Arial-B') for l in texte.split('/')])
+    hauts = [t * 0.42 for _, t, _ in lignes]; yy = y - sum(hauts) / 2
+    for (l, t, p), hh in zip(lignes, hauts):
+        while d.largeur_texte(l, t, p) > largeur and t > 8: t -= 0.5
+        d.texte(x, yy + hh * 0.78, l, t, police=p); yy += hh
+
+def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, arrivee=True, contenus=None):
     """Ruban de n cases d'égale longueur le long de la ligne médiane axe (points en mm, environ 1 mm d'écart) :
     bords et extrémités en trait épais, séparation de deux cases qui se suivent en trait fin ; Départ et Arrivée
-    en mots, flèche du sens de jeu dans la case Départ. Renvoie (longueur d'une case sur la ligne médiane,
-    plus courte longueur d'un bord de case, centres des cases)."""
-    cum = _abscisses(axe); T = cum[-1]; pas = T / n; e = bande / 2
+    en mots, flèche du sens de jeu dans la case Départ. contenus : {numéro de case : texte} ; une case qui porte un
+    texte a son numéro à part, dans une pastille au coin (MP-J-16). Renvoie (longueur d'une case sur la ligne
+    médiane, plus courte longueur d'un bord de case, centres des cases)."""
+    cum = _abscisses(axe); T = cum[-1]; pas = T / n; e = bande / 2; contenus = contenus or {}
     bord = lambda s0, s1, k: [_decale(axe, cum, s0 + (s1 - s0) * j / max(2, int(s1 - s0)), k, boucle)
                               for j in range(max(2, int(s1 - s0)) + 1)]
     for i in sorted(speciales):
@@ -1287,6 +1320,12 @@ def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, ar
     centres = []
     for i in range(n):
         x, y = _pt(axe, cum, (i + 0.5) * pas); centres.append((x, y))
+        if contenus.get(i) and 0 < i < (n if boucle or not arrivee else n - 1):
+            r = max(3.0, min(4.2, bande * 0.14)); k = e - r - 2
+            px, py = _numero_a_part(d, [bord(i * pas, (i + 1) * pas, k), bord(i * pas, (i + 1) * pas, -k)], i, r)
+            u = math.hypot(x - px, y - py) or 1
+            _texte_case(d, x + (x - px) / u * 2, y + (y - py) / u * 2, contenus[i], taille_pt * 0.62, 0.84 * min(pas, bande))
+            continue
         if i == 0 and fleche:
             t = max(taille_pt * mots, 11); y -= t * 0.13
             tx, ty = _tangente(axe, cum, 0.5 * pas, boucle); _fleche(d, x, y + t * 0.32, tx, ty, min(pas, bande) * 0.4)
@@ -1394,7 +1433,7 @@ def _axe_spirale(bande, rayon, centre_min):
     return axe, rmin, centre
 
 def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, bande_mm=None, long_mm=None,
-                     diametre_mm=27.0, onde_mm=6.0, rayon_mm=None, cases=None, decor=True, taille_pt=22,
+                     diametre_mm=27.0, onde_mm=6.0, rayon_mm=None, cases=None, decor=True, taille_pt=22, contenus=None,
                      case_min_mm=CASE_MIN_MM, dessin=None):
     """J5 : plateau de parcours d'une page A4 portrait, sur toute la surface utile, jamais en tableau de cases.
     forme = 'serpent'  : ruban de cases en lacets à virages arrondis ; queue au Départ, tête à l'Arrivée (J5-a) ;
@@ -1407,6 +1446,8 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
     l'oie traditionnel) ; rayon_mm : rayon des coins (circuit, spirale) ; onde_mm : ondulation du chemin ;
     decor : queue et tête du serpent, drapeau du chemin.
     speciales : numéros des cases grisées au numéro entouré (« rejoue », « recule » : sens donné par la règle).
+    contenus : {numéro de case : texte}, seulement si l'enseignant·e veut le contenu dans les cases (sinon : cartes-défis) ;
+    le numéro passe alors dans une pastille au coin de la case (MP-J-16) ; conjugaison : « aller (vous) » (MP-J-15).
     case_min_mm : 25 par défaut ; 20 pour des jetons, au secondaire.
     dessin : si un Dessin est fourni, le plateau y est tracé et aucun fichier n'est écrit (miniatures).
     Écrit base.svg et base.pdf ; renvoie (chemin du PDF, nombre de cases, plus petite dimension d'une case en mm,
@@ -1417,14 +1458,14 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
         axe, R = _axe_lacets(rangs, bande_mm, q, t)
         assert R - bande_mm / 2 >= bande_mm * 0.25, 'serpent : virages trop serrés ; réduire rangs ou bande_mm'
         n = round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, fleche=not decor)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, fleche=not decor, contenus=contenus)
         if decor:
             cum = _abscisses(axe); _queue(d, axe, cum, bande_mm, q * 0.95); _tete(d, axe, cum, bande_mm, t * 0.78)
         mini = min(bande_mm, pas)
     elif forme == 'circuit':
         bande_mm = bande_mm or 31.0; rayon_mm = rayon_mm or max(bande_mm * 1.6, 55.0); long_mm = long_mm or bande_mm
         axe = _axe_circuit(bande_mm, rayon_mm); n = round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, boucle=True)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, boucle=True, contenus=contenus)
         lg, hg = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10; li, hi = L - 2 * bande_mm, H - 2 * bande_mm
         e = (hi - 2 * hg) / 3
         assert e >= 5 and li >= lg + 10, 'circuit : centre trop petit pour les deux piles'
@@ -1437,7 +1478,7 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
         axe, rmin, (xc, yc, lc, hc) = _axe_spirale(bande_mm, rayon_mm, centre_min)
         assert rmin - bande_mm / 2 >= 2, 'spirale : virage intérieur trop serré ; augmenter rayon_mm'
         n = cases - 1 if cases else round(_abscisses(axe)[-1] / long_mm)
-        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, arrivee=False)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, arrivee=False, contenus=contenus)
         d.texte(xc + lc / 2, yc + hc / 2 + ta * 0.125, 'Arrivée', ta, police='Arial-B')
         mini = min(bande_mm, pas); n += 1                                   # Arrivée : le centre de la spirale
     elif forme == 'escargot':
@@ -1466,6 +1507,12 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
             d.ligne([pt(rext(t), t), pt(rext(t) - bande_mm, t)], ep=1.4 if i in (0, n) else 0.35)
         for i in range(n):
             t = (coupes[i] + coupes[i + 1]) / 2; x, y = pt(rext(t) - bande_mm / 2, t)
+            if (contenus or {}).get(i) and i > 0:                           # numéro à part, contenu au centre (MP-J-16)
+                r = max(3.0, min(4.2, bande_mm * 0.14)); arc = [coupes[i] + (coupes[i + 1] - coupes[i]) * k / 20 for k in range(21)]
+                px, py = _numero_a_part(d, [[pt(rext(a) - r - 2, a) for a in arc], [pt(rext(a) - bande_mm + r + 2, a) for a in arc]], i, r)
+                u = math.hypot(x - px, y - py) or 1
+                _texte_case(d, x + (x - px) / u * 2, y + (y - py) / u * 2, contenus[i], taille_pt * 0.62, 0.84 * min(bande_mm, long_mm))
+                continue
             _mot_ou_numero(d, x, y, i, n + 1, False, taille_pt, i in speciales)
         d.texte(cx, cy + 2 + taille_pt * 0.1, 'Arrivée', max(16, taille_pt * 1.2), police='Arial-B')
         _logement(d, x0, y0, 'Pioche'); _logement(d, x0 + L - lg, y0, 'Défausse')
@@ -1486,6 +1533,11 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, 
             d.cercle(x, y, r, ep=1.2, fond=(0.85, 0.85, 0.85) if i in speciales else (1, 1, 1))
             if i in (0, n - 1):
                 d.cercle(x, y, r - 1.4, ep=0.5)
+            if (contenus or {}).get(i) and 0 < i < n - 1:                   # contenu dans la case, numéro à part (MP-J-16)
+                rp = max(3.0, min(4.2, diametre_mm * 0.14)); px, py = x - r * 0.72, y - r * 0.72
+                _texte_case(d, x, y + 1.5, contenus[i], taille_pt * 0.55, 0.78 * diametre_mm)
+                d.cercle(px, py, rp, ep=0.5, fond=(1, 1, 1)); d.texte(px, py + rp * 2.8 * 0.125, str(i), rp * 2.8, police='Arial')
+                continue
             _mot_ou_numero(d, x, y, i, n, False, taille_pt * 0.9, i in speciales,
                            mots=min(0.8, 0.8 * (diametre_mm - 4) / d.largeur_texte('Arrivée', taille_pt * 0.9, 'Arial-B')))
         if decor:

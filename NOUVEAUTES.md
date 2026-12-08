@@ -9,6 +9,14 @@
 - Guide : fiche « Plateau · grande spirale », descriptions des cinq formes, aperçus refaits.
 - Statut : rendu PDF regardé ; non imprimé, non testé en classe.
 
+### 8 décembre 2026, suite (conjugaison et numéros des cases)
+
+- Demande de l'auteur, à propos d'un plateau de jeu de l'oie où le numéro, le pronom et le verbe s'empilaient au centre des cases (« 16 / vous / aller ») : séparer le numéro de la question, et distinguer le pronom du verbe, sous la forme « aller (vous) » ; garder cette forme partout, sauf sur les dominos.
+- Bibliothèque IA 1 : nouvelles règles MP-J-15 (item de conjugaison « verbe (pronom) », exception : la moitié question d'un domino J1 garde « nous (finir) ») et MP-J-16 (sur un plateau dont les cases portent un contenu, le numéro de la case passe dans une pastille au coin de la case, du côté large, en haut à gauche). J7 : l'appel donne « chanter (ils) ».
+- Annexe I-C : `plateau_parcours(..., contenus={numéro: texte})` pour les cinq formes de J5 ; nouvelles fonctions `_numero_a_part` et `_texte_case`. Essai sur les cinq formes et les trois tranches d'âge, rendu regardé.
+- Exemple rempli J5 (cartes-défis) : « chanter (je), au présent ? », le verbe en gras.
+- Contrôle des autres plateaux : J18 (numéros au coin, sur une pastille, lisibles malgré les échelles et les serpents), J17 (numéros seuls), J28 (symboles), J33 (numéros 1 à 5 sur les échelles) : rien à changer.
+
 ## 29 novembre 2026 (Composer une séquence)
 
 - Formulaire : champ facultatif « Temps prévu », transmis à l'IA (« Temps prévu : … ») ; dans l'exemple des fractions : « trois semaines, deux périodes par semaine », déjà indiqué dans « Le besoin » mais jusqu'ici absent de la demande.
