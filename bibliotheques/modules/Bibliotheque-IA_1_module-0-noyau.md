@@ -168,6 +168,7 @@ Dans ce qu'elle écrit à l'enseignant·e (propositions, explications, liste des
 | Jeu choisi : Plateau · escargot | J5-b |
 | Jeu choisi : Plateau · chemin | J5-c |
 | Jeu choisi : Plateau · circuit | J5-d |
+| Jeu choisi : Plateau · grande spirale | J5-e |
 | Jeu choisi : Dé à monter | J6 |
 | Jeu choisi : Loto | J7 |
 | Jeu choisi : Symboles communs | J8 |

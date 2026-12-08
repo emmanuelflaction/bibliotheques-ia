@@ -1,5 +1,14 @@
 # Nouveautés
 
+## 8 décembre 2026 (plateaux de parcours)
+
+- Demande de l'auteur : la disposition des plateaux de jeu de l'oie ressemblait encore trop à un tableau (serpent et circuit faits de cases carrées alignées en colonnes) ; les dispositions en serpent, en chemin ou en escargot sont plus lisibles et plus ludiques.
+- Bibliothèque IA 1, J5 : le plateau a toujours la forme d'un parcours, jamais celle d'un tableau ; ni rangées de cases carrées alignées en colonnes, ni virages à angle droit. Serpent : ruban en lacets à virages arrondis, queue avant le Départ et tête après l'Arrivée. Chemin : cases rondes reliées par un pointillé, le long d'un chemin qui ondule, drapeau à l'Arrivée. Circuit : piste fermée à coins arrondis, flèche du sens de jeu. Nouvelle forme J5-e, grande spirale : jeu de l'oie à coins arrondis qui s'enroule du bord de la page jusqu'à l'Arrivée, au centre (en 9S-11S : 64 positions, l'Arrivée étant la case 63). L'escargot est inchangé.
+- Annexe I-C : `plateau_parcours` réécrit (rubans tracés le long d'une ligne médiane, cases de même longueur, contrôle des virages et des chevauchements) ; `VARIANTES`, `JEUX` et `SOURCES_JEUX` complétés.
+- Planche « J5 — Plateaux de parcours (serpent, escargot, chemin, circuit, grande spirale) — 1P-4P, 5P-8P, 9S-11S » : quinze pages (cinq formes, trois tranches d'âge), en noir et blanc et en couleur ; elle remplace l'ancienne planche de douze pages. Modèles J5 des cartes-défis : phrase sur les piles corrigée. Panorama des jeux et pages par tranche d'âge refaits (42 miniatures).
+- Guide : fiche « Plateau · grande spirale », descriptions des cinq formes, aperçus refaits.
+- Statut : rendu PDF regardé ; non imprimé, non testé en classe.
+
 ## 29 novembre 2026 (Composer une séquence)
 
 - Formulaire : champ facultatif « Temps prévu », transmis à l'IA (« Temps prévu : … ») ; dans l'exemple des fractions : « trois semaines, deux périodes par semaine », déjà indiqué dans « Le besoin » mais jusqu'ici absent de la demande.

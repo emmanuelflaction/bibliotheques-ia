@@ -1205,14 +1205,17 @@ def verifier_imagier(reperes, mots, articles=('der', 'die', 'das', 'le', 'la', '
     return True
 ```
 
-#### 19 novembre 2026 : J5, plateaux de parcours (serpent, escargot, chemin, circuit)
+#### 19 novembre 2026, revu le 8 décembre 2026 : J5, plateaux de parcours (serpent, escargot, chemin, circuit, grande spirale)
 
-`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, sans tableau : `'serpent'` (ruban de cases en lacets), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes reliées par un pointillé) ou `'circuit'` (boucle fermée, pioche et défausse au centre). La fonction refuse une case de moins de 2,5 cm, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case. Le bloc se place à la fin du module, après `verifier_case_piece`.
+`plateau_parcours` dessine le plateau de J5 avec la classe `Dessin` (R11), sur toute la surface utile d'une page A4 portrait, jamais en tableau : `'serpent'` (ruban de cases en lacets à virages arrondis, queue au Départ, tête à l'Arrivée), `'escargot'` (spirale ronde, pioche et défausse en haut), `'chemin'` (cases rondes le long d'un chemin ondulé, drapeau à l'Arrivée), `'circuit'` (piste fermée à coins arrondis, pioche et défausse au centre) ou `'spirale'` (grande spirale à coins arrondis jusqu'à l'Arrivée, au centre). Le serpent, le circuit et la spirale sont des rubans tracés le long d'une ligne médiane (`_bande`) : bords en trait épais, cases de même longueur séparées par un trait fin, perpendiculaire au ruban ; le nombre de cases découle de la longueur visée (`long_mm`) ou du nombre imposé (`cases`, spirale). La fonction refuse une case de moins de 2,5 cm, des virages trop serrés, des cases rondes qui se chevauchent et une case d'accueil de cartes trop petite (`verifier_case_piece`, MP-J-10) ; elle renvoie le chemin du PDF, le nombre de cases et la plus petite dimension d'une case, mesurée sur la ligne médiane. Le bloc se place à la fin du module, après `verifier_case_piece`.
 
 **Test (19.11.2026)** : quatre plateaux produits et regardés sur le rendu PDF : serpent 34 cases (29,3 mm), escargot 27 cases (25,0 mm), chemin 34 cases (27,0 mm), circuit 24 cases (31,0 mm) ; essai fait avec la police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
 
+**Test (8.12.2026)** : demande de l'auteur : le serpent et le circuit ressemblaient encore à un tableau (cases carrées alignées en colonnes). Quinze plateaux produits (cinq formes, trois tranches d'âge), en noir et blanc et en couleur, et regardés sur le rendu PDF ; en 5P-8P : serpent 30 cases (29 mm), escargot 27 cases (25 mm), chemin 30 cases (27 mm), circuit 22 cases (31 mm), grande spirale 31 positions (30 mm) ; tout le dessin reste dans la page, à 0,9 cm au moins du bord de la feuille ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
+
 ```
-# ---------- J5 : plateaux de parcours (19.11.2026) — serpent, escargot, chemin, circuit ----------
+# ---------- J5 : plateaux de parcours (19.11.2026 ; serpent, chemin et circuit redessinés, spirale ajoutée le 8.12.2026) ----------
+import bisect
 PLATEAU_MM = (12.0, 16.5, 186.0, 264.0)        # x0, y0, largeur, hauteur : surface utile A4 portrait (MP-J-11)
 CASE_MIN_MM = 25.0                             # plus petite dimension d'une case : un pion y tient
 CARTE_DEFI_MM = (62.0, 66.0)                   # carte-défi au format J2
@@ -1226,26 +1229,6 @@ def _mot_ou_numero(d, x, y, i, n, boucle, taille_pt, speciale=False, mots=0.8):
     if speciale:
         d.cercle(x, y, taille_pt * 0.32, ep=0.8)
 
-def _ruban(d, cases, colonnes, rangees, boucle, speciales, taille_pt):
-    """Cases carrées qui se suivent sur une grille : contour du ruban en trait épais, séparation de deux
-    cases qui se suivent en trait fin. Renvoie les rectangles (x, y, l, h) dans l'ordre du parcours."""
-    x0, y0, L, H = PLATEAU_MM; l, h = L / colonnes, H / rangees
-    n = len(cases); rang = {c: i for i, c in enumerate(cases)}
-    for (c, r), i in rang.items():
-        x, y = x0 + c * l, y0 + r * h
-        if i in speciales:
-            d.ligne([(x, y), (x + l, y), (x + l, y + h), (x, y + h)], ep=0, ferme=True, fond=(0.85, 0.85, 0.85))
-    for (c, r), i in rang.items():
-        x, y = x0 + c * l, y0 + r * h
-        for (dc, dr), a, b in (((0, -1), (x, y), (x + l, y)), ((1, 0), (x + l, y), (x + l, y + h)),
-                               ((0, 1), (x, y + h), (x + l, y + h)), ((-1, 0), (x, y), (x, y + h))):
-            j = rang.get((c + dc, r + dr))
-            suite = j is not None and (abs(i - j) == 1 or (boucle and abs(i - j) == n - 1))
-            if not suite or j > i:
-                d.ligne([a, b], ep=0.35 if suite else 1.4)
-        _mot_ou_numero(d, x + l / 2, y + h / 2, i, n, boucle, taille_pt, i in speciales, mots=min(0.95, 0.82 * l / d.largeur_texte('Arrivée', taille_pt, 'Arial-B')))
-    return [(x0 + c * l, y0 + r * h, l, h) for c, r in cases]
-
 def _logement(d, x, y, mot):
     """Case d'accueil d'une pile de cartes-défis : carte + 0,5 cm par côté (MP-J-10), en tirets."""
     l, h = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10
@@ -1254,41 +1237,211 @@ def _logement(d, x, y, mot):
     d.texte(x + l / 2, y + h / 2 + 2, mot, 16)
     return l, h
 
-def plateau_parcours(base, forme='serpent', titre='', speciales=(), colonnes=6, rangees=None, bande_mm=25.0,
-                     diametre_mm=27.0, rangs=6, taille_pt=22, case_min_mm=CASE_MIN_MM, long_mm=31.0, dessin=None):
-    """J5 : plateau de parcours d'une page A4 portrait, sur toute la surface utile, sans tableau.
-    forme = 'serpent'  : ruban de cases en lacets, une case de liaison à chaque virage (J5-a) ;
+def _abscisses(axe):
+    cum = [0.0]
+    for a, b in zip(axe, axe[1:]):
+        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    return cum
+
+def _pt(axe, cum, s):
+    s = min(max(s, 0.0), cum[-1]); j = min(max(1, bisect.bisect_left(cum, s)), len(cum) - 1)
+    (xa, ya), (xb, yb) = axe[j - 1], axe[j]; f = (s - cum[j - 1]) / ((cum[j] - cum[j - 1]) or 1e-9)
+    return xa + f * (xb - xa), ya + f * (yb - ya)
+
+def _tangente(axe, cum, s, ferme=False):
+    T = cum[-1]; a, b = s - 0.8, s + 0.8
+    if ferme: a, b = a % T, b % T
+    (xa, ya), (xb, yb) = _pt(axe, cum, a), _pt(axe, cum, b); l = math.hypot(xb - xa, yb - ya) or 1e-9
+    return (xb - xa) / l, (yb - ya) / l
+
+def _decale(axe, cum, s, e, ferme=False):
+    """Point à e mm à gauche de la ligne médiane (e < 0 : à droite), à l'abscisse curviligne s."""
+    (x, y), (tx, ty) = _pt(axe, cum, s), _tangente(axe, cum, s, ferme)
+    return x + e * ty, y - e * tx
+
+def _longueur(pts):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+
+def _fleche(d, x, y, tx, ty, long, ep=0.8):
+    """Flèche du sens de jeu, centrée en (x, y), dirigée selon (tx, ty)."""
+    a, b = (x - tx * long / 2, y - ty * long / 2), (x + tx * long / 2, y + ty * long / 2); k = long * 0.3
+    d.ligne([a, b], ep=ep)
+    d.ligne([(b[0] - k * (tx - 0.6 * ty), b[1] - k * (ty + 0.6 * tx)), b, (b[0] - k * (tx + 0.6 * ty), b[1] - k * (ty - 0.6 * tx))], ep=ep)
+
+def _bande(d, axe, bande, n, speciales, taille_pt, boucle=False, fleche=True, arrivee=True):
+    """Ruban de n cases d'égale longueur le long de la ligne médiane axe (points en mm, environ 1 mm d'écart) :
+    bords et extrémités en trait épais, séparation de deux cases qui se suivent en trait fin ; Départ et Arrivée
+    en mots, flèche du sens de jeu dans la case Départ. Renvoie (longueur d'une case sur la ligne médiane,
+    plus courte longueur d'un bord de case, centres des cases)."""
+    cum = _abscisses(axe); T = cum[-1]; pas = T / n; e = bande / 2
+    bord = lambda s0, s1, k: [_decale(axe, cum, s0 + (s1 - s0) * j / max(2, int(s1 - s0)), k, boucle)
+                              for j in range(max(2, int(s1 - s0)) + 1)]
+    for i in sorted(speciales):
+        if 0 < i < n - (0 if boucle or not arrivee else 1):
+            d.ligne(bord(i * pas, (i + 1) * pas, e) + bord(i * pas, (i + 1) * pas, -e)[::-1], ep=0, ferme=True, fond=(0.85, 0.85, 0.85))
+    d.ligne(bord(0, T, e), ep=1.4); d.ligne(bord(0, T, -e), ep=1.4)
+    for i in range(n + (0 if boucle else 1)):
+        d.ligne([_decale(axe, cum, i * pas, e, boucle), _decale(axe, cum, i * pas, -e, boucle)],
+                ep=1.4 if i in (0, n) else 0.35)
+    mots = min(0.95, 0.8 * min(pas, bande) / d.largeur_texte('Arrivée', taille_pt, 'Arial-B'))
+    centres = []
+    for i in range(n):
+        x, y = _pt(axe, cum, (i + 0.5) * pas); centres.append((x, y))
+        if i == 0 and fleche:
+            t = max(taille_pt * mots, 11); y -= t * 0.13
+            tx, ty = _tangente(axe, cum, 0.5 * pas, boucle); _fleche(d, x, y + t * 0.32, tx, ty, min(pas, bande) * 0.4)
+        _mot_ou_numero(d, x, y, i, n if arrivee else n + 1, boucle, taille_pt, i in speciales, mots=mots)
+    court = min(min(_longueur(bord(i * pas, (i + 1) * pas, e)), _longueur(bord(i * pas, (i + 1) * pas, -e))) for i in range(n))
+    return pas, court, centres
+
+def _virage(axe, cx, cy, R, a0, a1, m=60):
+    """Arc de cercle de centre (cx, cy), du point d'angle a0 à celui d'angle a1 (radians, sens trigonométrique de l'écran)."""
+    axe += [(cx + R * math.cos(a0 + (a1 - a0) * j / m), cy + R * math.sin(a0 + (a1 - a0) * j / m)) for j in range(1, m + 1)]
+
+def _droite(axe, xb, yb):
+    xa, ya = axe[-1]; m = max(1, int(math.hypot(xb - xa, yb - ya)))
+    axe += [(xa + (xb - xa) * j / m, ya + (yb - ya) * j / m) for j in range(1, m + 1)]
+
+def _axe_lacets(rangs, haut, depart, fin, onde=0.0, demi_ondes=3):
+    """Ligne médiane en lacets : rangées horizontales reliées par des demi-cercles (rayon = moitié de l'écart des
+    rangées). haut : hauteur occupée par le ruban ou la case ; depart, fin : place laissée aux extrémités
+    (queue, tête). onde : ondulation des rangées (chemin), nulle aux extrémités de chaque rangée."""
+    x0, y0, L, H = PLATEAU_MM; p = (H - haut - 2 * onde) / (rangs - 1); R = p / 2
+    xg, xd = x0 + haut / 2 + R, x0 + L - haut / 2 - R; axe = []                # virages au bord de la surface utile
+    for k in range(rangs):
+        y = y0 + haut / 2 + onde + k * p; droite = k % 2 == 0
+        xa = x0 + depart if k == 0 else (xg if droite else xd)
+        xb = (x0 + L - fin if droite else x0 + fin) if k == rangs - 1 else (xd if droite else xg)
+        m = max(2, int(abs(xb - xa)))
+        for j in range(0 if k == 0 else 1, m + 1):
+            u = j / m; axe.append((xa + (xb - xa) * u, y + onde * math.sin(demi_ondes * math.pi * u) * math.sin(math.pi * u)))
+        if k < rangs - 1:
+            c = xd if droite else xg; s = 1 if droite else -1
+            axe += [(c + s * R * math.sin(math.pi * j / 60), y + R - R * math.cos(math.pi * j / 60)) for j in range(1, 60)]
+    return axe, R
+
+def _queue(d, axe, cum, bande, long):
+    """Queue effilée avant la case Départ, recourbée vers le bas (décor, ce n'est pas une case)."""
+    (x, y), (tx, ty) = _pt(axe, cum, 0), _tangente(axe, cum, 0); nx, ny = -ty, tx; e = bande / 2; g, dr = [], []
+    phi = 1.7; Rq = long / phi
+    for j in range(41):
+        u = j / 40; a = phi * u
+        cx, cy = x - tx * Rq * math.sin(a) + nx * Rq * (1 - math.cos(a)), y - ty * Rq * math.sin(a) + ny * Rq * (1 - math.cos(a))
+        kx, ky = -tx * math.cos(a) + nx * math.sin(a), -ty * math.cos(a) + ny * math.sin(a)   # tangente de la queue
+        w = e * (1 - u) ** 1.5; g.append((cx - ky * w, cy + kx * w)); dr.append((cx + ky * w, cy - kx * w))
+    d.ligne(g + dr[::-1], ep=1.4)
+
+def _tete(d, axe, cum, bande, long):
+    """Tête du serpent après la case Arrivée : renflement, deux yeux, langue fourchue (décor, ce n'est pas une case)."""
+    T = cum[-1]; (x, y), (tx, ty) = _pt(axe, cum, T), _tangente(axe, cum, T); nx, ny = ty, -tx; e = bande / 2
+    def demi(u):
+        if u <= 0.55: return e * (1 + 0.3 * math.sin(math.pi * u / 1.1))
+        return demi(0.55) * math.sqrt(max(0.0, 1 - ((u - 0.55) / 0.45) ** 2))
+    c = lambda u: (x + tx * long * u, y + ty * long * u)
+    g = [(c(j / 40)[0] + nx * demi(j / 40), c(j / 40)[1] + ny * demi(j / 40)) for j in range(41)]
+    dr = [(c(j / 40)[0] - nx * demi(j / 40), c(j / 40)[1] - ny * demi(j / 40)) for j in range(41)]
+    d.ligne(g + dr[::-1], ep=1.4)
+    for s in (1, -1):
+        ox, oy = c(0.58); d.cercle(ox + s * nx * e * 0.55, oy + s * ny * e * 0.55, bande * 0.07, ep=0, fond=d.trait)
+    bx, by = c(1.0); fx, fy = bx + tx * bande * 0.22, by + ty * bande * 0.22; k = bande * 0.1
+    d.ligne([(bx, by), (fx, fy)], ep=0.6)
+    for s in (1, -1):
+        d.ligne([(fx, fy), (fx + k * (tx + s * 0.7 * nx), fy + k * (ty + s * 0.7 * ny))], ep=0.6)
+
+def _drapeau(d, x, y, r, sens=1):
+    """Petit drapeau planté à côté de la case Arrivée du chemin (centre x, y ; rayon r), tourné vers l'extérieur (décor)."""
+    xp = x + sens * (r + 1.5); h = 1.5 * r
+    d.ligne([(xp, y + r * 0.6), (xp, y + r * 0.6 - h)], ep=0.8)
+    d.ligne([(xp, y + r * 0.6 - h), (xp + sens * h * 0.5, y + r * 0.6 - h * 0.8), (xp, y + r * 0.6 - h * 0.6)], ep=0.8, ferme=True, fond=(1, 1, 1))
+
+def _axe_circuit(bande, rayon):
+    """Piste fermée à coins arrondis, au bord de la surface utile ; départ en haut à gauche, sens des aiguilles d'une montre."""
+    x0, y0, L, H = PLATEAU_MM; a, b, W, Hh, R = x0 + bande / 2, y0 + bande / 2, L - bande, H - bande, rayon
+    axe = [(a + R, b)]
+    _droite(axe, a + W - R, b); _virage(axe, a + W - R, b + R, R, -math.pi / 2, 0)
+    _droite(axe, a + W, b + Hh - R); _virage(axe, a + W - R, b + Hh - R, R, 0, math.pi / 2)
+    _droite(axe, a + R, b + Hh); _virage(axe, a + R, b + Hh - R, R, math.pi / 2, math.pi)
+    _droite(axe, a, b + R); _virage(axe, a + R, b + R, R, math.pi, 1.5 * math.pi)
+    return axe[:-1] + [axe[0]]
+
+def _axe_spirale(bande, rayon, centre_min):
+    """Spirale rectangulaire à coins arrondis, du bord vers le centre (jeu de l'oie) : côtés W, H, W, H - b, W - b,
+    H - 2b… (b : largeur de la bande) ; départ en haut à gauche, sens des aiguilles d'une montre. La spirale
+    s'enroule tant que le centre laissé libre (zone d'arrivée) garde au moins centre_min mm de large.
+    Renvoie la ligne médiane, le plus petit rayon des virages et le rectangle du centre (x, y, largeur, hauteur)."""
+    x0, y0, L, H = PLATEAU_MM; W, Hh = L - bande, H - bande
+    dirs = [(1, 0), (0, 1), (-1, 0), (0, -1)]; longs = [W, Hh]
+    sommets = [(x0 + bande / 2, y0 + bande / 2)]
+    for k, l in enumerate(longs):
+        sommets.append((sommets[-1][0] + dirs[k % 4][0] * l, sommets[-1][1] + dirs[k % 4][1] * l))
+    centre = None
+    while True:
+        k = len(longs); l = (W if k % 2 == 0 else Hh) - bande * ((k - 1) // 2)
+        p = (sommets[-1][0] + dirs[k % 4][0] * l, sommets[-1][1] + dirs[k % 4][1] * l)
+        xs = sorted({round(q[0], 6) for q in sommets[-3:] + [p]}); ys = sorted({round(q[1], 6) for q in sommets[-3:] + [p]})
+        if len(xs) < 2 or len(ys) < 2: break
+        lc, hc = xs[-1] - xs[0] - bande, ys[-1] - ys[0] - bande
+        if min(lc, hc) < centre_min: break
+        longs.append(l); sommets.append(p); centre = (xs[0] + bande / 2, ys[0] + bande / 2, lc, hc)
+    axe = [sommets[0]]; rmin = rayon; ancien = 0.0
+    for c in range(1, len(sommets) - 1):
+        r = min(max(rayon - bande * (c // 4), bande / 2 + 4), (longs[c - 1] - ancien) * 0.95, longs[c] / 2); rmin = min(rmin, r); ancien = r
+        (vx, vy), (ux, uy), (wx, wy) = sommets[c], dirs[(c - 1) % 4], dirs[c % 4]
+        ax, ay = vx - ux * r, vy - uy * r; _droite(axe, ax, ay); cx, cy = ax + wx * r, ay + wy * r
+        axe += [(cx - wx * r * math.cos(t) + ux * r * math.sin(t), cy - wy * r * math.cos(t) + uy * r * math.sin(t))
+                for t in (math.pi / 2 * j / 40 for j in range(1, 41))]
+    _droite(axe, *sommets[-1])
+    return axe, rmin, centre
+
+def plateau_parcours(base, forme='serpent', titre='', speciales=(), rangs=None, bande_mm=None, long_mm=None,
+                     diametre_mm=27.0, onde_mm=6.0, rayon_mm=None, cases=None, decor=True, taille_pt=22,
+                     case_min_mm=CASE_MIN_MM, dessin=None):
+    """J5 : plateau de parcours d'une page A4 portrait, sur toute la surface utile, jamais en tableau de cases.
+    forme = 'serpent'  : ruban de cases en lacets à virages arrondis ; queue au Départ, tête à l'Arrivée (J5-a) ;
             'escargot' : spirale ronde vers le centre, pioche et défausse en haut de la page (J5-b) ;
-            'chemin'   : cases rondes (« pas japonais ») le long d'un chemin en lacets (J5-c) ;
-            'circuit'  : boucle fermée au bord de la page, pioche et défausse au centre (J5-d).
+            'chemin'   : cases rondes (« pas japonais ») le long d'un chemin ondulé, drapeau à l'Arrivée (J5-c) ;
+            'circuit'  : piste fermée à coins arrondis, pioche et défausse au centre (J5-d) ;
+            'spirale'  : grand jeu de l'oie, spirale rectangulaire à coins arrondis du bord vers le centre (J5-e).
+    rangs : rangées du serpent et du chemin ; bande_mm : largeur du ruban ; long_mm : longueur visée d'une case
+    (le nombre de cases en découle) ; cases : nombre de cases imposé à la spirale, Arrivée comprise (63 : jeu de
+    l'oie traditionnel) ; rayon_mm : rayon des coins (circuit, spirale) ; onde_mm : ondulation du chemin ;
+    decor : queue et tête du serpent, drapeau du chemin.
     speciales : numéros des cases grisées au numéro entouré (« rejoue », « recule » : sens donné par la règle).
-    case_min_mm : 25 par défaut ; 20 pour des jetons, au secondaire. long_mm : longueur d'une case de l'escargot.
+    case_min_mm : 25 par défaut ; 20 pour des jetons, au secondaire.
     dessin : si un Dessin est fourni, le plateau y est tracé et aucun fichier n'est écrit (miniatures).
-    Écrit base.svg et base.pdf ; renvoie (chemin du PDF, nombre de cases, plus petite dimension
-    d'une case en mm)."""
+    Écrit base.svg et base.pdf ; renvoie (chemin du PDF, nombre de cases, plus petite dimension d'une case en mm,
+    mesurée sur la ligne médiane)."""
     x0, y0, L, H = PLATEAU_MM; d = dessin or Dessin(); speciales = set(speciales)
-    if forme in ('serpent', 'circuit'):
-        if forme == 'serpent':
-            rangees = rangees or 9; assert rangees % 2 == 1, 'serpent : nombre impair de rangées'
-            cases = []
-            for r in range(rangees):
-                if r % 2 == 0:
-                    cs = list(range(colonnes)); cases += [(c, r) for c in (cs if r % 4 == 0 else cs[::-1])]
-                else:
-                    cases.append((colonnes - 1 if r % 4 == 1 else 0, r))
-        else:
-            rangees = rangees or 8
-            cases = ([(c, 0) for c in range(colonnes)] + [(colonnes - 1, r) for r in range(1, rangees)] +
-                     [(c, rangees - 1) for c in range(colonnes - 2, -1, -1)] +
-                     [(0, r) for r in range(rangees - 2, 0, -1)])
-            lg, hg = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10
-            e = (H - 2 * H / rangees - 2 * hg) / 3
-            assert e >= 5 and L - 2 * L / colonnes >= lg + 10, 'circuit : centre trop petit pour les deux piles'
-            for k, mot in enumerate(('Pioche', 'Défausse')):
-                _logement(d, x0 + (L - lg) / 2, y0 + H / rangees + e + k * (hg + e), mot)
-        rects = _ruban(d, cases, colonnes, rangees, forme == 'circuit', speciales, taille_pt)
-        n, mini = len(cases), min(rects[0][2], rects[0][3])
+    if forme == 'serpent':
+        rangs = rangs or 5; bande_mm = bande_mm or 29.0; long_mm = long_mm or bande_mm; q, t = (bande_mm * 1.1, bande_mm * 1.15) if decor else (0, 0)
+        axe, R = _axe_lacets(rangs, bande_mm, q, t)
+        assert R - bande_mm / 2 >= bande_mm * 0.25, 'serpent : virages trop serrés ; réduire rangs ou bande_mm'
+        n = round(_abscisses(axe)[-1] / long_mm)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, fleche=not decor)
+        if decor:
+            cum = _abscisses(axe); _queue(d, axe, cum, bande_mm, q * 0.95); _tete(d, axe, cum, bande_mm, t * 0.78)
+        mini = min(bande_mm, pas)
+    elif forme == 'circuit':
+        bande_mm = bande_mm or 31.0; rayon_mm = rayon_mm or max(bande_mm * 1.6, 55.0); long_mm = long_mm or bande_mm
+        axe = _axe_circuit(bande_mm, rayon_mm); n = round(_abscisses(axe)[-1] / long_mm)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, boucle=True)
+        lg, hg = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10; li, hi = L - 2 * bande_mm, H - 2 * bande_mm
+        e = (hi - 2 * hg) / 3
+        assert e >= 5 and li >= lg + 10, 'circuit : centre trop petit pour les deux piles'
+        for k, mot in enumerate(('Pioche', 'Défausse')):
+            _logement(d, x0 + (L - lg) / 2, y0 + bande_mm + e + k * (hg + e), mot)
+        mini = min(bande_mm, pas)
+    elif forme == 'spirale':
+        bande_mm = bande_mm or 30.0; rayon_mm = rayon_mm or bande_mm * 2.0; long_mm = long_mm or bande_mm * 1.3
+        ta = max(16, taille_pt * 1.2); centre_min = max(bande_mm * 1.5, d.largeur_texte('Arrivée', ta, 'Arial-B') + 8)
+        axe, rmin, (xc, yc, lc, hc) = _axe_spirale(bande_mm, rayon_mm, centre_min)
+        assert rmin - bande_mm / 2 >= 2, 'spirale : virage intérieur trop serré ; augmenter rayon_mm'
+        n = cases - 1 if cases else round(_abscisses(axe)[-1] / long_mm)
+        pas, court, _ = _bande(d, axe, bande_mm, n, speciales, taille_pt, arrivee=False)
+        d.texte(xc + lc / 2, yc + hc / 2 + ta * 0.125, 'Arrivée', ta, police='Arial-B')
+        mini = min(bande_mm, pas); n += 1                                   # Arrivée : le centre de la spirale
     elif forme == 'escargot':
+        bande_mm = bande_mm or 25.0; long_mm = long_mm or 31.0
         lg, hg = CARTE_DEFI_MM[0] + 10, CARTE_DEFI_MM[1] + 10; r0 = 20.0
         R = (H - hg - 2 + bande_mm / 2) / 2                                 # spirale sous les piles, centrée
         cx, cy = x0 + L / 2 + bande_mm / 4, y0 + H - R
@@ -1321,31 +1474,25 @@ def plateau_parcours(base, forme='serpent', titre='', speciales=(), colonnes=6, 
             assert math.hypot(cx - xc, cy - y0 - hg) >= rext(t) + 2, 'escargot : une pile touche la spirale'
         mini = min(bande_mm, cum[-1] / n); n += 1                           # longueur mesurée au milieu de la bande
     elif forme == 'chemin':
-        r = diametre_mm / 2; R = (H - diametre_mm) / (2 * (rangs - 1))       # rayon des virages
-        xa, xb = x0 + r + R, x0 + L - r - R; axe = []                        # ligne médiane du chemin
-        for k in range(rangs):
-            y = y0 + r + 2 * R * k; va = k % 2 == 0
-            axe += [(xa, y), (xb, y)] if va else [(xb, y), (xa, y)]
-            if k < rangs - 1:
-                c = xb if va else xa
-                axe += [(c + (R if va else -R) * math.sin(math.radians(a)), y + R - R * math.cos(math.radians(a)))
-                        for a in range(10, 180, 10)]
-        cum = [0.0]
-        for a, b in zip(axe, axe[1:]):
-            cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-        n = int(cum[-1] // (diametre_mm + 4)) + 1; pas = cum[-1] / (n - 1); centres = []
-        for i in range(n):
-            s = min(pas * i, cum[-1] - 1e-6); j = next(k for k in range(len(cum) - 1) if cum[k + 1] >= s)
-            f = (s - cum[j]) / (cum[j + 1] - cum[j])
-            (xa_, ya_), (xb_, yb_) = axe[j], axe[j + 1]
-            centres.append((xa_ + f * (xb_ - xa_), ya_ + f * (yb_ - ya_)))
+        rangs = rangs or 6; r = diametre_mm / 2
+        axe, R = _axe_lacets(rangs, diametre_mm, r, r + (r * 0.75 + 3 if decor else 0), onde=onde_mm)
+        cum = _abscisses(axe); n = int(cum[-1] // (diametre_mm + 4)) + 2
+        while True:                                                         # cases réparties sur le chemin, sans chevauchement
+            n -= 1; pas = cum[-1] / (n - 1); centres = [_pt(axe, cum, min(pas * i, cum[-1])) for i in range(n)]
+            ecart = min(math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(centres) for b in centres[i + 1:])
+            if ecart >= diametre_mm + 2 or n < 3: break
         d.ligne(axe, ep=0.8, tirets=(2, 2))
         for i, (x, y) in enumerate(centres):
             d.cercle(x, y, r, ep=1.2, fond=(0.85, 0.85, 0.85) if i in speciales else (1, 1, 1))
-            _mot_ou_numero(d, x, y, i, n, False, taille_pt * 0.9, i in speciales)
-        ecart = min(math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(centres) for b in centres[i + 1:])
+            if i in (0, n - 1):
+                d.cercle(x, y, r - 1.4, ep=0.5)
+            _mot_ou_numero(d, x, y, i, n, False, taille_pt * 0.9, i in speciales,
+                           mots=min(0.8, 0.8 * (diametre_mm - 4) / d.largeur_texte('Arrivée', taille_pt * 0.9, 'Arial-B')))
+        if decor:
+            x, y = centres[-1]; s = 1 if x > x0 + L / 2 else -1
+            _drapeau(d, x, y, r, s)
         mini = min(diametre_mm, ecart)
-        assert mini >= diametre_mm - 0.01, 'chemin : deux cases se chevauchent ; réduire rangs ou diametre_mm'
+        assert mini >= diametre_mm - 0.01, 'chemin : deux cases se chevauchent ; réduire rangs, onde_mm ou diametre_mm'
     else:
         raise ValueError(forme)
     assert mini >= case_min_mm, f'cases de {mini:.1f} mm : trop petites pour un pion (minimum {case_min_mm} mm)'
@@ -1431,14 +1578,15 @@ def planche_pdf(base, pieces, colonnes, rangees, mention='', taille_pt=16, taill
 
 `panorama_jeux` dessine avec la classe `Dessin` (R11) une image A4 paysage qui présente les jeux disponibles **uniquement par des miniatures tirées des documents réels** : la page du modèle Word ou de la planche prête à imprimer est insérée telle quelle, réduite (`show_pdf_page`), avec le nom, l'usage et la page du document (sans code depuis le 21.11.2026). La table `SOURCES_JEUX` donne, pour chaque gabarit, le document de la boîte à outils, la page de chaque tranche d'âge et le nombre de pièces par planche ; un gabarit sans document est cité dans une liste, sans image (20.11.2026). `miniatures_tranche` compose de la même façon la page d'une tranche d'âge (fonction commune `_page_miniatures`). L'IA l'affiche avant de proposer un jeu, ou quand on lui demande quelles sont les possibilités (MP-J-13). Les listes `JEUX` et `SOURCES_JEUX` se complètent à chaque nouveau gabarit ou nouveau document ; un modèle Word est converti en PDF avant l'appel. `panorama_exercices` fait de même pour les gabarits d'exercice G1 à G23 (liste `EXERCICES`, schémas dans `_vignette_exercice`) : l'IA l'affiche quand on lui demande quels exercices sont possibles. Le bloc se place après `Dessin` et `arc_pts`.
 
-**Test (19.11.2026)** : images produites à partir du code de cette annexe et regardées (panorama des jeux, 20.11.2026 : 41 miniatures de documents réels, aucun gabarit en liste ; pages par tranche d'âge : 38 à 40 miniatures ; panorama des exercices : 23 gabarits, en schémas ; textes sans débordement) ; police Liberation Sans à la place d'Arial ; affichage par une IA dans une conversation : non testé.
+**Test (19.11.2026)** : images produites à partir du code de cette annexe et regardées (panorama des jeux, 20.11.2026 : 41 miniatures de documents réels, aucun gabarit en liste ; 8.12.2026 : 42 miniatures, avec les cinq plateaux J5 redessinés ; pages par tranche d'âge : 38 à 40 miniatures ; panorama des exercices : 23 gabarits, en schémas ; textes sans débordement) ; police Liberation Sans à la place d'Arial ; affichage par une IA dans une conversation : non testé.
 
 ```
 # ---------- MP-J-13 : panorama des jeux, image à montrer avant de choisir (19.11.2026) ----------
 JEUX = [('J1', 'Domino-boucle', 'question et réponse, en boucle'), ('J2', 'Memory, appariement', 'associer deux éléments'),
         ('J3', 'Familles', 'classer par catégorie'), ('J4', 'Cartes recto-verso', 'rappel : question, puis réponse'),
-        ('J5-a', 'Plateau · serpent', 'parcours avec cartes-défis'), ('J5-b', 'Plateau · escargot', 'jeu de l\'oie, arrivée au centre'),
-        ('J5-c', 'Plateau · chemin', 'parcours de cases rondes'), ('J5-d', 'Plateau · circuit', 'boucle, partie en plusieurs tours'),
+        ('J5-a', 'Plateau · serpent', 'de la queue à la tête'), ('J5-b', 'Plateau · escargot', 'jeu de l\'oie, arrivée au centre'),
+        ('J5-c', 'Plateau · chemin', 'cases rondes sur un chemin'), ('J5-d', 'Plateau · circuit', 'boucle, partie en plusieurs tours'),
+        ('J5-e', 'Plateau · grande spirale', 'jeu de l\'oie sur toute la page'),
         ('J6', 'Dé à monter', 'tirer un élément au hasard'), ('J7', 'Loto', 'on entend ou on lit, on couvre'),
         ('J8', 'Symboles communs', 'trouver vite l\'élément commun'), ('J9', 'Trouve quelqu\'un qui…', 'questionner ses camarades'),
         ('J10', 'Carte à pinces', 'choisir, puis se corriger au verso'), ('J11', 'Roue à fenêtre et rabat', 'réponse sous le rabat'),
@@ -1457,7 +1605,7 @@ JEUX = [('J1', 'Domino-boucle', 'question et réponse, en boucle'), ('J2', 'Memo
         ('J36', 'Tuiles-lettres', 'composer des mots'), ('J37', 'Sudoku', 'raisonner par élimination'),
         ('J38', 'Mot caché : la fleur', 'deviner un mot, lettre après lettre')]
 
-_J5 = 'J5 — Plateaux de parcours (serpent, escargot, chemin, circuit) — 1P-4P, 5P-8P, 9S-11S'
+_J5 = 'J5 — Plateaux de parcours (serpent, escargot, chemin, circuit, grande spirale) — 1P-4P, 5P-8P, 9S-11S'
 _DE = ('Dé à monter — grand dé (faces de 6 cm, chiffres)', 'Dé à monter — deux petits dés (faces de 4,2 cm, chiffres)')
 # code : (document de la boîte à outils, ou un document par tranche ; page de chaque tranche 1P-4P, 5P-8P, 9S-11S,
 #         None si le gabarit n'est pas proposé à cet âge ; unité ; nombre par planche pour chaque tranche)
@@ -1466,8 +1614,9 @@ SOURCES_JEUX = {
     'J2': ('Modèle J2 — memory, paires question-réponse (dos à motif)', (3, 5, 7), 'cartes', (6, 12, 20)),
     'J3': ('Modèle J3 — familles', (2, 3, 4), 'cartes', (6, 9, 16)),
     'J4': ('Modèle J4 — cartes de rappel (recto-verso)', (2, 4, 6), 'cartes', (6, 8, 15)),
-    'J5-a': (_J5, (1, 5, 9), 'cases', (19, 34, 53)), 'J5-b': (_J5, (2, 6, 10), 'cases', (15, 27, 42)),
-    'J5-c': (_J5, (3, 7, 11), 'cases', (21, 34, 55)), 'J5-d': (_J5, (4, 8, 12), 'cases', (16, 24, 34)),
+    'J5-a': (_J5, (1, 6, 11), 'cases', (17, 30, 54)), 'J5-b': (_J5, (2, 7, 12), 'cases', (15, 27, 42)),
+    'J5-c': (_J5, (3, 8, 13), 'cases', (17, 30, 55)), 'J5-d': (_J5, (4, 9, 14), 'cases', (14, 22, 30)),
+    'J5-e': (_J5, (5, 10, 15), 'cases', (21, 31, 64)),
     'J6': ((_DE[0], _DE[1], _DE[1]), (1, 1, 1), 'dés', (1, 2, 2)),
     'J7': ('Modèle J7 — loto, cartons et cartes d’appel (dos à motif, feuille de contrôle)', (4, 7, 12), 'cartons', (6, 8, 6)),
     'J8': ('Modèle J8 — symboles communs', (2, 3, 4), 'cartes', (7, 13, 21)),
@@ -1741,7 +1890,7 @@ def de_a_monter(base, faces=('1', '2', '3', '4', '5', '6'), format='grand', tail
 
 `VARIANTES` donne, pour chaque gabarit de jeu et chaque tranche d'âge (1 : 1P à 4P ; 2 : 5P à 8P ; 3 : 9S à 11S), le format de la planche : colonnes, rangées et corps du texte, ou les paramètres du plateau. Depuis le 20.11.2026, les pages de miniatures par tranche d'âge ne sont plus dessinées ici : `miniatures_tranche` (bloc MP-J-13) les compose à partir des pages réelles des documents. Le bloc se place après `JEUX`.
 
-**Test (19.11.2026)** : douze plateaux J5 produits en pleine page (quatre formes, trois tranches) ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe.
+**Test (19.11.2026)** : douze plateaux J5 produits en pleine page (quatre formes, trois tranches) ; police Liberation Sans à la place d'Arial ; non imprimé, non testé en classe. **8.12.2026** : quinze plateaux J5 (cinq formes, trois tranches), mêmes réserves.
 
 ```
 # ---------- Variantes des jeux par tranche d'âge et miniatures des formats (19.11.2026) ----------
@@ -1753,18 +1902,21 @@ VARIANTES = {
     'J2': ('planche', 'cartes', {1: (2, 3, 40), 2: (3, 4, 22), 3: (4, 5, 14)}),
     'J3': ('planche', 'cartes', {1: (2, 3, 24), 2: (3, 3, 16), 3: (4, 4, 12)}),
     'J4': ('planche', 'cartes', {1: (2, 3, 28), 2: (2, 4, 18), 3: (3, 5, 14)}),
-    'J5-a': ('plateau', 'cases', {1: dict(forme='serpent', colonnes=4, rangees=7, taille_pt=32),
+    'J5-a': ('plateau', 'cases', {1: dict(forme='serpent', rangs=4, bande_mm=38, long_mm=40, taille_pt=30),
                                   2: dict(forme='serpent'),
-                                  3: dict(forme='serpent', colonnes=8, rangees=11, taille_pt=16, case_min_mm=20)}),
+                                  3: dict(forme='serpent', rangs=7, bande_mm=23, long_mm=23, taille_pt=16, case_min_mm=20)}),
     'J5-b': ('plateau', 'cases', {1: dict(forme='escargot', bande_mm=32, long_mm=42, taille_pt=30),
                                   2: dict(forme='escargot'),
                                   3: dict(forme='escargot', bande_mm=21, long_mm=25, taille_pt=15, case_min_mm=20)}),
-    'J5-c': ('plateau', 'cases', {1: dict(forme='chemin', diametre_mm=36, rangs=5, taille_pt=30),
-                                  2: dict(forme='chemin'),
-                                  3: dict(forme='chemin', diametre_mm=22, rangs=8, taille_pt=16, case_min_mm=20)}),
-    'J5-d': ('plateau', 'cases', {1: dict(forme='circuit', colonnes=4, rangees=6, taille_pt=32),
+    'J5-c': ('plateau', 'cases', {1: dict(forme='chemin', diametre_mm=36, rangs=4, onde_mm=8, taille_pt=30),
+                                  2: dict(forme='chemin', rangs=5, onde_mm=9),
+                                  3: dict(forme='chemin', diametre_mm=22, rangs=8, onde_mm=6, taille_pt=16, case_min_mm=20)}),
+    'J5-d': ('plateau', 'cases', {1: dict(forme='circuit', bande_mm=42, long_mm=44, taille_pt=30),
                                   2: dict(forme='circuit'),
-                                  3: dict(forme='circuit', colonnes=8, rangees=11, taille_pt=16, case_min_mm=20)}),
+                                  3: dict(forme='circuit', bande_mm=23, long_mm=24, taille_pt=16, case_min_mm=20)}),
+    'J5-e': ('plateau', 'cases', {1: dict(forme='spirale', bande_mm=36, long_mm=46, taille_pt=28),
+                                  2: dict(forme='spirale', long_mm=40),
+                                  3: dict(forme='spirale', bande_mm=22, cases=64, taille_pt=15, case_min_mm=20)}),
     'J6': ('de', 'dés', {1: 'grand', 2: 'petit', 3: 'petit'}),                        # format de de_a_monter
     'J7': ('loto', 'cartons', {1: (2, 3, 2, 2), 2: (2, 4, 3, 2), 3: (2, 3, 3, 3)}),      # cartons c × r, cases a × b
     'J8': ('symboles', 'cartes', {1: (2, 4, 7, 3), 2: (3, 5, 13, 4), 3: (3, 7, 21, 5)}),  # c, r, cartes, éléments
