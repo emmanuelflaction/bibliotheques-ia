@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 9 décembre 2026 (modèle de bibliothèque personnelle)
+
+- Bibliothèque IA 4, modèle à remplir : depuis la première publication, les rubriques « Ma classe » et « Mise en page » contenaient des préférences déjà remplies (crochets non fermés) au lieu des exemples prévus. Les exemples d'origine sont rétablis ; le reste du modèle est inchangé.
+
 ## 8 décembre 2026 (plateaux de parcours)
 
 - Demande de l'auteur : la disposition des plateaux de jeu de l'oie ressemblait encore trop à un tableau (serpent et circuit faits de cases carrées alignées en colonnes) ; les dispositions en serpent, en chemin ou en escargot sont plus lisibles et plus ludiques.
