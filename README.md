@@ -41,7 +41,7 @@ Les nouveautés sont décrites dans [NOUVEAUTES.md](NOUVEAUTES.md).
 
 ## Participer
 
-Signalez une erreur, proposez un modèle ou racontez un essai en classe : emmanuel.flaction@hepl.ch, ou ouvrez un ticket (*issue*) dans ce dépôt. N'envoyez ni nom ni photo d'élève.
+Signalez une erreur, proposez un modèle ou racontez un essai en classe : emmanuel.flaction (at) hepl.ch, ou ouvrez un ticket (*issue*) dans ce dépôt. N'envoyez ni nom ni photo d'élève.
 
 ## Droits
 
