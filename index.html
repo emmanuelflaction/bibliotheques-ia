@@ -440,10 +440,11 @@ function liste(id, intro) {
     ${avec.length ? `<div class="cartes">${avec.map(carte).join('')}</div>` : ''}
     ${sans.length ? `<div class="cartes textes">${sans.map(carte).join('')}</div>` : ''}`;
 }
+const ADR = [101,109,109,97,110,117,101,108,46,102,108,97,99,116,105,111,110,64,104,101,112,108,46,99,104].map(c => String.fromCharCode(c)).join('');
 const U = (d, f) => D.web ? D.base + D.dmap[d] + '/' + encodeURIComponent(f) : encodeURI(d + '/' + f).replace(/#/g, '%23');
 const D01 = '01_Bibliothèque IA 1 — technique, à joindre à l’IA', D02 = '02_Bibliothèque IA 2 — pédagogique, à joindre si l’outil accepte les longs documents', D04 = '04_Bibliothèque IA 4 — personnelle, modèle à remplir', D05 = '05_Banque d’icônes — pictogrammes à insérer dans vos fiches';
 const fichiers = (d, l) => (D.web ? '' : `<div class="chemin"><b>Dossier</b>${esc(d)}</div>` + (D.local ? '' : l.map(([f]) => `<div class="chemin"><b>Fichier</b>${esc(f)}</div>`).join('')))
-  + (D.local ? `<div class="rang">${l.map(([f, t]) => `<a class="btn second" href="${U(d, f)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>` : '');
+  + (D.local ? `<div class="rang">${l.map(([f, t]) => `<a class="btn second" href="${U(d, f)}" ${D.web ? `download="${esc(f)}"` : 'target="_blank" rel="noopener"'}>${t}</a>`).join('')}</div>` : '');
 const lienFichier = (d, f, page, texte) => D.local
   ? `<a class="btn" href="${U(d, f)}${page ? '#page=' + page : ''}" target="_blank" rel="noopener">${texte}</a>`
   : `<div class="chemin"><b>Dossier</b>${esc(d)}</div><div class="chemin"><b>Fichier</b>${esc(f)}</div>`;
@@ -523,8 +524,8 @@ const VUES = {
     <div class="bloc" style="max-width:42em"><h2>Participer</h2>
       <p>Vous avez essayé un modèle en classe ? Votre retour améliore les bibliothèques.</p>
       <ul class="courriels">${[['Signalez une erreur, un modèle difficile à utiliser, ou un document peu soigné dont l’aspect gagnerait à être retravaillé.', 'Bibliothèques IA : une erreur ou un aspect à améliorer'], ['Proposez un jeu, un exercice ou un support qui manque.', 'Bibliothèques IA : une proposition'], ['Racontez un essai : le degré, la notion, ce qui a bien marché, ce qui a gêné.', 'Bibliothèques IA : un essai en classe']]
-        .map(([t, s]) => `<li><a href="mailto:emmanuel.flaction@hepl.ch?subject=${encodeURIComponent(s)}">${t}</a></li>`).join('')}</ul>
-      <div class="chemin"><b>Adresse</b>emmanuel.flaction@hepl.ch</div>
+        .map(([t, s]) => `<li><a href="mailto:${ADR}?subject=${encodeURIComponent(s)}">${t}</a></li>`).join('')}</ul>
+      <div class="chemin"><b>Adresse</b>${ADR}</div>
       ${D.web ? `<p>Toutes les versions des bibliothèques et des modèles sont conservées sur GitHub.</p><div class="rang"><a class="btn second" href="${D.depot}" target="_blank" rel="noopener">Ouvrir le dépôt GitHub</a></div>` : ''}
       <p class="note">N’envoyez ni nom ni photo d’élève.</p></div>
     <div class="bloc" style="max-width:42em"><h2>Nouveautés</h2>
