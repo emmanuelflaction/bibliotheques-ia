@@ -239,6 +239,19 @@ pre.demande { white-space: pre-wrap; background: var(--fond); border: 2px solid 
 .plan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 46em; }
 .plan li { background: var(--papier); border: 2px solid var(--trait); border-left: 8px solid var(--c, var(--accent)); border-radius: 14px; padding: 14px 18px; }
 .plan li p { margin: 6px 0 0; }
+/* dépôt */
+.depot { display: flex; flex-direction: column; gap: 22px; }
+.depot label .aide-champ { font-weight: 400; color: var(--doux); font-size: .92rem; }
+.depot textarea { min-height: 9em; }
+.depot-zone { border: 3px dashed var(--accent); border-radius: 18px; background: var(--accent-pale); padding: 26px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; cursor: pointer; }
+.depot-zone.survol { background: color-mix(in srgb, var(--surligneur) 35%, var(--papier)); border-style: solid; }
+.depot-zone .grand { font-size: 1.15rem; font-weight: 700; }
+.depot-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.depot-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--fond); border-radius: 10px; padding: 8px 8px 8px 16px; overflow-wrap: anywhere; }
+.depot-liste .lien { padding: 6px 10px; }
+.piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.rubrique[data-go*='"deposer"'] { border-style: dashed; border-color: color-mix(in srgb, var(--c) 60%, var(--trait)); }
+.depot .statut.erreur { color: #c0392b; }
 </style>
 </head>
 <body>
@@ -282,7 +295,8 @@ const RUB = [
   {id: 'icones', n: 'Icônes', c: '#4c9f38', d: 'Pictogrammes de consignes, mains, dés, émotions, à insérer dans vos fiches.'},
   {id: 'conseils', n: 'Repères pédagogiques', c: '#d6457f', d: 'Avant de demander à l’IA, avant d’imprimer, avant de jouer, après la classe : des réponses concrètes aux difficultés courantes.'},
   {id: 'mode', n: 'Mode d’emploi', c: '#5d6f7b', d: 'Préparer l’IA, imprimer et découper, travailler sans IA.'},
-  {id: 'apropos', n: 'À propos', c: '#0a5f70', d: 'L’auteur, comment participer, les nouveautés.'}
+  {id: 'apropos', n: 'À propos', c: '#0a5f70', d: 'L’auteur, comment participer, les nouveautés.'},
+  {id: 'deposer', n: 'Déposer un document', c: '#0a7f96', d: 'Il manque un modèle, ou vous en avez adapté un ? Déposez-le, sans compte.'}
 ];
 const rub = id => RUB.find(r => r.id === id);
 const NOM_REPERES = 'Repères pédagogiques';
@@ -359,7 +373,7 @@ const couleur = it => it.rub === 'jeux' ? COUL[it.cat] : rub(it.rub).c;
 const aDoc = it => it.fo.length && it.fo[0].f;
 const rubriqueCourante = () => { const p = S.page;
   if (p === 'fiche') { const it = item(S.code); return it ? it.rub : 'accueil'; }
-  return ({cat: 'jeux', preparer: 'mode', verifier: 'conseils', imprimer: 'mode', sansia: 'mode', hesite: 'hesite', analyser: 'analyser', transformer: 'transformer', c_exemple: 'sequence', c_regles: 'conseils', c_cooperer: 'conseils', c_differencier: 'conseils', c_grille: 'conseils', c_ecosysteme: 'conseils', c_decider: 'conseils', c_apres: 'conseils', c_jeu: 'conseils'})[p] || p; };
+  return ({cat: 'jeux', preparer: 'mode', verifier: 'conseils', imprimer: 'mode', sansia: 'mode', hesite: 'hesite', analyser: 'analyser', transformer: 'transformer', c_exemple: 'sequence', c_regles: 'conseils', c_cooperer: 'conseils', c_differencier: 'conseils', c_grille: 'conseils', c_ecosysteme: 'conseils', c_decider: 'conseils', c_apres: 'conseils', c_jeu: 'conseils', deposer: 'modeles'})[p] || p; };
 
 const adresse = () => '#' + [S.page, S.cat == null ? '' : S.cat, S.code || ''].join('/');
 function naviguer(o) {
@@ -389,6 +403,7 @@ function parent() {
   if (p === 'c_exemple') return {page: 'sequence'};
   if (p === 'transformer') return {page: 'analyser'};
   if (p.startsWith('c_')) return {page: 'conseils'};
+  if (p === 'deposer') return {page: 'modeles'};
   return {page: 'accueil'};
 }
 function menu() {
@@ -398,7 +413,7 @@ function menu() {
 const cartesModeles = () => `<div class="rubriques">${CATALOGUES.map(id => {const r = rub(id), n = id === 'icones' ? D.icones.reduce((a, g) => a + g.l.length, 0) + ' icônes' : D.items.filter(i => i.rub === id).length + ' modèles';
       const v = id === 'icones' ? `<span class="ics" aria-hidden="true">${D.icones[3].l.slice(0, 4).map(i => `<img src="${i.u}" alt="">`).join('')}</span>` : r.v ? `<img class="vg" src="${vign(r.v)}" alt="">` : '';
       return `<button class="rubrique" style="--c:${r.c}" type="button" ${go({page: id})}><span class="tx"><span class="n">${r.n}</span><span class="d">${r.d}</span><span class="nb">${n}</span></span>${v}</button>`; }).join('')}
-      </div>`;
+      ${carteRub('deposer')}</div>`;
 const carteRub = id => { const r = rub(id); return `<button class="rubrique" style="--c:${r.c}" type="button" ${go({page: id})}><span class="tx"><span class="n">${r.n}</span><span class="d">${r.d}</span></span></button>`; };
 const retour = () => `<div><button class="retour" type="button" ${go(parent())}>← Retour</button></div>`;
 const jeunes = () => degres().some(d => tranche(d) === 0) && !(S.page === 'fiche' && item(S.code) && item(S.code).fam === 'jeu');
@@ -440,6 +455,7 @@ function liste(id, intro) {
     ${avec.length ? `<div class="cartes">${avec.map(carte).join('')}</div>` : ''}
     ${sans.length ? `<div class="cartes textes">${sans.map(carte).join('')}</div>` : ''}`;
 }
+const DEPOT_URL = ''; // adresse « /exec » de l'application Web Apps Script (outils/depot/Code.gs)
 const ADR = [101,109,109,97,110,117,101,108,46,102,108,97,99,116,105,111,110,64,104,101,112,108,46,99,104].map(c => String.fromCharCode(c)).join('');
 const U = (d, f) => D.web ? D.base + D.dmap[d] + '/' + encodeURIComponent(f) : encodeURI(d + '/' + f).replace(/#/g, '%23');
 const D01 = '01_Bibliothèque IA 1 — technique, à joindre à l’IA', D02 = '02_Bibliothèque IA 2 — pédagogique, à joindre si l’outil accepte les longs documents', D04 = '04_Bibliothèque IA 4 — personnelle, modèle à remplir', D05 = '05_Banque d’icônes — pictogrammes à insérer dans vos fiches';
@@ -510,6 +526,40 @@ const VUES = {
       <button class="rubrique" style="--c:#e9a100" type="button" ${go({page: 'verifier'})}><span class="tx"><span class="n">Repérer les erreurs de l’IA qui peuvent passer inaperçues !</span><span class="d">Dans les ${NOM_REPERES.toLowerCase()} : la liste à cocher avant d’utiliser ou d’imprimer une ressource.</span></span></button>
     </div>`,
 
+  deposer: () => `
+    <h1 class="titre" style="--c:#0a7f96">Déposer un document ou une idée</h1>
+    <p class="chapo">Il manque un modèle ? Vous avez rempli ou adapté un modèle des bibliothèques ? Déposez-le ici : aucun compte n’est nécessaire.</p>
+    <div class="bloc" style="max-width:46em" id="depot-bloc">
+      <form class="depot" id="depot" novalidate>
+        <fieldset class="choix"><legend>Ce que vous déposez</legend>
+          ${[['document', 'Un document à transformer en modèle', 'une fiche, un jeu ou un support que vous utilisez'], ['modele', 'Un modèle rempli ou adapté', 'un modèle des bibliothèques que vous avez complété ou modifié'], ['idee', 'Une idée de modèle', 'une simple description de ce qui manque, sans fichier']]
+            .map(([v, t, d]) => `<label class="case"><input type="radio" name="nature" value="${v}"><span><b>${t}</b><br><span class="aide-champ">${d}</span></span></label>`).join('')}
+        </fieldset>
+        <label for="dep-texte">Votre description <span class="aide-champ">Degré, discipline, notion ; ce que vous attendez du modèle ; ce qui vous plaît ou vous manque.</span>
+          <textarea id="dep-texte" rows="6" maxlength="5000"></textarea></label>
+        <div id="dep-fichiers">
+          <div class="depot-zone" id="dep-zone" role="button" tabindex="0" aria-describedby="dep-limites">
+            <span class="grand">Glissez vos fichiers ici</span><span>ou</span><span class="btn second">Choisir des fichiers</span>
+            <input type="file" id="dep-input" multiple hidden accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.ppt,.pptx,.odp,.xls,.xlsx,.ods,.jpg,.jpeg,.png">
+          </div>
+          <p class="source" id="dep-limites">Trois fichiers au plus, 8 Mo chacun : PDF, Word, LibreOffice, PowerPoint, Excel, photos JPG ou PNG.</p>
+          <ul class="depot-liste" id="dep-liste"></ul>
+        </div>
+        <label for="dep-nom">Votre prénom ou vos initiales <span class="aide-champ">Facultatif : pour vous citer si votre dépôt est intégré.</span>
+          <input id="dep-nom" maxlength="60" autocomplete="given-name"></label>
+        <label for="dep-courriel">Votre adresse e-mail <span class="aide-champ">Facultatif : seulement pour vous répondre.</span>
+          <input id="dep-courriel" type="email" maxlength="120" autocomplete="email"></label>
+        <div class="coches">
+          <label class="case"><input type="checkbox" id="dep-droits"><span>Je peux partager ce document : il ne reproduit ni manuel, ni fiche d’éditeur, ni autre document protégé par le droit d’auteur.</span></label>
+          <label class="case"><input type="checkbox" id="dep-eleves"><span>Il ne contient ni nom, ni photo, ni production d’élève identifiable.</span></label>
+          <label class="case"><input type="checkbox" id="dep-licence"><span>S’il est retenu, il pourra être intégré aux bibliothèques, sous leur licence (CC BY-NC-SA 4.0).</span></label>
+        </div>
+        <label class="piege" aria-hidden="true">Site web <input id="dep-site" tabindex="-1" autocomplete="off"></label>
+        <div class="rang"><button class="btn" type="submit" id="dep-envoyer">Envoyer le dépôt</button><span class="statut" id="dep-statut" role="status" aria-live="polite"></span></div>
+      </form>
+    </div>
+    <p class="note">Les dépôts arrivent dans un dossier privé de l’auteur et ne sont pas publiés tels quels. Ceux qui enrichissent les bibliothèques y sont intégrés à leur version suivante, en vous citant si vous le souhaitez. Pour retirer un dépôt, ou si l’envoi ne fonctionne pas : <a href="mailto:${ADR}?subject=${encodeURIComponent('Bibliothèques IA : un dépôt')}">${ADR}</a>.</p>`,
+
   apropos: () => `
     <h1 class="titre">À propos</h1>
     <div class="bloc" style="max-width:42em"><h2>L’auteur</h2>
@@ -522,6 +572,8 @@ const VUES = {
       <p>Vous pouvez les utiliser, les copier et les adapter pour votre classe ou vos formations, à trois conditions : citer l’auteur, ne pas en faire un usage commercial, et partager vos adaptations sous la même licence. Les icônes sont dans le domaine public (CC0).</p>
       <div class="rang"><a class="btn second" href="https://creativecommons.org/licenses/by-nc-sa/4.0/fr/legalcode" target="_blank" rel="noopener">Lire le texte de la licence</a></div></div>
     <div class="bloc" style="max-width:42em"><h2>Participer</h2>
+      <p>Il manque un modèle, ou vous en avez adapté un ? Déposez votre document ou votre idée, sans compte.</p>
+      <div class="rang"><button class="btn" type="button" ${go({page: 'deposer'})}>Déposer un document ou une idée</button></div>
       <p>Vous avez essayé un modèle en classe ? Votre retour améliore les bibliothèques.</p>
       <ul class="courriels">${[['Signalez une erreur, un modèle difficile à utiliser, ou un document peu soigné dont l’aspect gagnerait à être retravaillé.', 'Bibliothèques IA : une erreur ou un aspect à améliorer'], ['Proposez un jeu, un exercice ou un support qui manque.', 'Bibliothèques IA : une proposition'], ['Racontez un essai : le degré, la notion, ce qui a bien marché, ce qui a gêné.', 'Bibliothèques IA : un essai en classe']]
         .map(([t, s]) => `<li><a href="mailto:${ADR}?subject=${encodeURIComponent(s)}">${t}</a></li>`).join('')}</ul>
@@ -1003,6 +1055,67 @@ function brancher() {
     $('#bilan').textContent = typo(`${n('oui')} oui, ${n('partie')} en partie, ${n('non')} non, ${n('')} sans réponse.`); });
   document.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { S.tr = +b.dataset.tr; rendre(); });
   document.querySelectorAll('[data-onglet]').forEach(b => b.onclick = () => { S.onglet = b.dataset.onglet; rendre(); });
+  brancherDepot();
+}
+const DEP_EXT = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'ppt', 'pptx', 'odp', 'xls', 'xlsx', 'ods', 'jpg', 'jpeg', 'png'], DEP_MAX = 8 * 1024 * 1024;
+function brancherDepot() {
+  const f = $('#depot'); if (!f) return;
+  let liste = [];
+  const zone = $('#dep-zone'), entree = $('#dep-input'), statut = $('#dep-statut');
+  const dire = (m, err) => { statut.textContent = typo(m); statut.classList.toggle('erreur', !!err); };
+  const taille = n => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' ko' : (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' Mo';
+  const afficher = () => {
+    $('#dep-liste').innerHTML = liste.map((x, i) => `<li><span>${esc(x.name)} · ${taille(x.size)}</span><button class="lien" type="button" data-retirer="${i}">Retirer<span class="piege"> ${esc(x.name)}</span></button></li>`).join('');
+    document.querySelectorAll('[data-retirer]').forEach(b => b.onclick = () => { liste.splice(+b.dataset.retirer, 1); afficher(); dire(''); });
+  };
+  const ajouter = fl => {
+    const refus = [];
+    [...fl].forEach(x => {
+      const ext = (x.name.split('.').pop() || '').toLowerCase();
+      if (!DEP_EXT.includes(ext)) refus.push(`${x.name} : format non accepté`);
+      else if (x.size > DEP_MAX) refus.push(`${x.name} : plus de 8 Mo`);
+      else if (liste.length >= 3) refus.push(`${x.name} : trois fichiers au plus`);
+      else if (!liste.some(y => y.name === x.name && y.size === x.size)) liste.push(x);
+    });
+    afficher(); dire(refus.join(' · '), refus.length > 0);
+  };
+  const natureCourante = () => (f.querySelector('input[name="nature"]:checked') || {}).value || '';
+  f.querySelectorAll('input[name="nature"]').forEach(r => r.onchange = () => { $('#dep-limites').textContent = typo(r.value === 'idee'
+    ? 'Facultatif pour une idée. Trois fichiers au plus, 8 Mo chacun : PDF, Word, LibreOffice, PowerPoint, Excel, photos JPG ou PNG.'
+    : 'Trois fichiers au plus, 8 Mo chacun : PDF, Word, LibreOffice, PowerPoint, Excel, photos JPG ou PNG.'); });
+  zone.onclick = () => entree.click();
+  zone.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); entree.click(); } };
+  entree.onchange = () => { ajouter(entree.files); entree.value = ''; };
+  ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('survol'); }));
+  ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.remove('survol'); }));
+  zone.addEventListener('drop', e => ajouter(e.dataTransfer.files));
+  const lire = x => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => ko(r.error); r.readAsDataURL(x); });
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const nature = natureCourante(), texte = $('#dep-texte').value.trim(), courriel = $('#dep-courriel').value.trim();
+    const manque = !nature ? 'Choisissez ce que vous déposez.'
+      : texte.length < 20 ? 'Décrivez votre dépôt en quelques lignes.'
+      : nature !== 'idee' && !liste.length ? 'Joignez au moins un fichier.'
+      : courriel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel) ? 'Vérifiez votre adresse e-mail.'
+      : !['#dep-droits', '#dep-eleves', '#dep-licence'].every(s => $(s).checked) ? 'Cochez les trois engagements.' : '';
+    if (manque) { dire(manque, true); return; }
+    if (!DEPOT_URL) { dire('Le dépôt en ligne n’est pas encore ouvert : envoyez votre document par courriel (adresse ci-dessous).', true); return; }
+    const bouton = $('#dep-envoyer'); bouton.disabled = true; dire('Envoi en cours…');
+    try {
+      const fichiers = await Promise.all(liste.map(async x => ({nom: x.name, type: x.type, data: await lire(x)})));
+      const rep = await fetch(DEPOT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({
+        nature, description: texte, nom: $('#dep-nom').value.trim(), courriel, site: $('#dep-site').value,
+        droits: true, eleves: true, licence: true, page: D.web ? location.href : 'guide local', fichiers})});
+      const r = await rep.json();
+      if (!r.ok) throw Object.assign(new Error(r.message || ''), {serveur: true});
+      $('#depot-bloc').innerHTML = typo(`<h2>Merci, votre dépôt est bien arrivé.</h2><p>Il sera lu par l’auteur avant la prochaine version des bibliothèques.</p><div class="rang"><button class="btn second" type="button" id="dep-encore">Déposer autre chose</button></div>`);
+      $('#dep-encore').onclick = () => rendre();
+      $('#depot-bloc').setAttribute('tabindex', '-1'); $('#depot-bloc').focus();
+    } catch (x) {
+      bouton.disabled = false;
+      dire((x && x.serveur && x.message) || 'L’envoi n’a pas fonctionné. Réessayez, ou envoyez votre document par courriel (adresse ci-dessous).', true);
+    }
+  };
 }
 function rendre() {
   menu();
