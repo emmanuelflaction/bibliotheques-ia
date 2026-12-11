@@ -44,9 +44,9 @@ p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 12px 28px; border-radius: 14px; border: 2px solid var(--accent);
   background: var(--accent); color: var(--accent-encre); font-weight: 700; font-size: 1.1rem; cursor: pointer; text-decoration: none; }
 .btn.second { background: var(--papier); color: var(--accent); }
-.btn { transition: background-color .15s, border-color .15s, box-shadow .15s; }
-.btn:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 68%, var(--encre)); border-color: color-mix(in srgb, var(--accent) 68%, var(--encre)); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent); }
-.btn.second:not(:disabled):hover { background: var(--accent-pale); color: var(--accent); border-color: var(--accent); }
+.btn { transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s, transform .15s; }
+.btn:not(:disabled):hover { background: var(--papier); color: var(--accent); border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 40%, transparent); }
+.btn.second:not(:disabled):hover { background: var(--accent); color: var(--accent-encre); border-color: var(--accent); }
 .btn:disabled { opacity: .6; cursor: progress; }
 .retour:hover { text-decoration: underline; }
 .lien:hover { text-decoration-thickness: 3px; }
