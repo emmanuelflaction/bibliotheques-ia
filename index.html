@@ -958,9 +958,9 @@ const VUES = {
   transformer: () => `
     <h1 class="titre" style="--c:#8e5bd0">Transformer une ressource avec l’IA</h1>
     <p class="chapo">Faites évoluer une fiche ou une ressource que vous utilisez déjà, en gardant son objectif.</p>
-    <p class="note">Le plus sûr : <button class="lien" type="button" ${go({page: 'analyser'})}>faites-la d’abord analyser</button>, puis collez ce prompt dans la même conversation et cochez les possibilités retenues dans le rapport. Sans analyse préalable, joignez votre fiche, sans donnée d’élève, et cochez seulement les transformations souhaitées.</p>
+    <p class="note">Le plus sûr : <button class="lien" type="button" ${go({page: 'analyser'})}>faites-la d’abord analyser</button>, puis collez ce prompt dans la même conversation : l’IA vous demandera quelles possibilités de son rapport vous retenez. Sans analyse préalable, joignez votre fiche, sans donnée d’élève, et cochez les transformations souhaitées.</p>
     <div class="bloc fort" style="max-width:46em"><h2>Votre demande à l’IA</h2>
-      <fieldset class="choix"><legend>Possibilité(s) retenue(s)</legend><div class="ligne3">${[1, 2, 3].map(n => `<label for="pr${n}" class="case"><input type="checkbox" id="pr${n}" data-prop="${n}" ${P.prop.includes(n) ? 'checked' : ''}>Possibilité ${n}</label>`).join('')}</div>${AMEL.map(([k, t], i) => `<label for="am${i}" class="case"><input type="checkbox" id="am${i}" data-amel="${k}" ${P.amel.includes(k) ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
+      <fieldset class="choix"><legend>Transformations souhaitées (facultatif)</legend>${AMEL.map(([k, t], i) => `<label for="am${i}" class="case"><input type="checkbox" id="am${i}" data-amel="${k}" ${P.amel.includes(k) ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
       ${boite('prompt2', '2', 'Copier le prompt', '8.5em')}
       <p>Relisez toujours très attentivement le résultat avant de l’utiliser en classe.</p></div>
     <div class="rang"><button class="btn" type="button" ${go({page: 'verifier'})}>Ensuite : vérifier le résultat →</button></div>
@@ -1000,10 +1000,10 @@ const VUES = {
 };
 
 function demandeAmel2() {
-  const pr = [...P.prop].sort(), ch = AMEL.filter(a => P.amel.includes(a[0])).map(a => a[2]);
-  const sel = pr.length === 1 ? `la possibilité ${pr[0]}` : pr.length ? `les possibilités ${pr.slice(0, -1).join(', ')} et ${pr[pr.length - 1]}` : `la possibilité [numéro à compléter]`;
-  if (!ch.length) return `Transforme la fiche selon ${sel} de ton rapport, avec son corrigé, et indique ce que tu as changé.`;
-  return `${pr.length ? `Transforme la fiche selon ${sel} de ton rapport.\nAutres modifications : ` : 'Transforme la fiche ainsi : '}${ch.join(' ; ')}.\nJoins son corrigé et indique ce que tu as changé.`;
+  const ch = AMEL.filter(a => P.amel.includes(a[0])).map(a => a[2]);
+  const fin = 'Joins son corrigé et indique ce que tu as changé.';
+  if (!ch.length) return `Transforme la fiche selon les possibilités d'amélioration de ton rapport, en tenant compte de mes remarques. Si tu en as proposé plusieurs, demande-moi d'abord lesquelles je retiens.\n${fin}`;
+  return `Transforme la fiche ainsi : ${ch.join(' ; ')}.\nSi tu as déjà analysé cette fiche et proposé d'autres améliorations, demande-moi d'abord si j'en retiens aussi.\n${fin}`;
 }
 function demande() {
   const v = (x, vide) => x && x.trim() ? x.trim() : vide, it = S.page === 'fiche' ? item(S.code) : null;
@@ -1045,7 +1045,6 @@ function brancher() {
   const p2 = $('#prompt2'), maj2 = () => { if (p2) { p2.value = demandeAmel2(); p2.style.height = 'auto'; p2.style.height = (p2.scrollHeight + 4) + 'px'; } };
   maj2();
   document.querySelectorAll('[data-amel]').forEach(c => c.addEventListener('change', () => { P.amel = [...document.querySelectorAll('[data-amel]:checked')].map(x => x.dataset.amel); garderP(); maj2(); }));
-  document.querySelectorAll('[data-prop]').forEach(c => c.addEventListener('change', () => { P.prop = [...document.querySelectorAll('[data-prop]:checked')].map(x => +x.dataset.prop); garderP(); maj2(); }));
   const c2 = $('#copier2'); if (c2) c2.onclick = () => copierTexte(p2, $('#statut2'), 'Copié. Collez ce prompt dans la même conversation.');
   const ps = $('#promptSeq');
   if (ps) {
