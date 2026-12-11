@@ -6,13 +6,13 @@
 
 > **Usage des modules (essai du 21.11.2026).** Joindre toujours le module « Noyau », puis le ou les modules de la tâche (par exemple Noyau + Jeux + Vérification et livraison pour un jeu imprimé). Le module « Code des recettes » ne sert qu'à un outil qui exécute du code Python. Les renvois (§, codes) visent la bibliothèque intégrale : une section absente de ce module se trouve dans un autre module. En cas de doute, ou si l'outil accepte les longs documents, joindre plutôt la Bibliothèque IA 1 intégrale. L'effet de ce découpage sur la fidélité des IA n'est pas encore mesuré.
 
-# Bibliothèque IA 1 — technique (à joindre à l'IA) — v1
+# Bibliothèque IA 1 (technique) (à joindre à l'IA) — v1
 
 Concevoir et transformer des ressources pédagogiques avec l'assistance de l'IA, de la 1P à la 11S (exemples situés surtout aux cycles 1 et 2) — Suisse romande.
 
 Édition du 11 décembre 2026. Le nom du fichier (« _v1 ») reste stable pour ne pas casser les liens ; l'édition (sa date) identifie la version, la même pour les bibliothèques, le guide web et les modèles. Historique détaillé : fichier NOUVEAUTES.md du dépôt https://github.com/emmanuelflaction/bibliotheques-ia. Auteur : Emmanuel Flaction, HEP Vaud (UER MI) – emmanuel.flaction (at) hepl.ch. Licence : CC BY-NC-SA 4.0. Ce référentiel n'est pas une publication officielle de la HEP Vaud.
 
-> **Les documents de l'ensemble.** Bibliothèque IA 1 — technique : contrat de production des ressources imprimées, appelé « Livre I » dans le texte. Bibliothèque IA 2 — pédagogique : référentiels de décision pédagogique, appelés « Livre II ». Bibliothèque IA 4 — personnelle : les préférences de l'enseignant·e, à remplir une fois (modèle .docx). Banque d'icônes : un fichier pour l'IA et les images. Le guide pour les enseignant·e·s est une page web (https://emmanuelflaction.github.io/bibliotheques-ia/) ; l'ancienne Bibliothèque IA 3 qui le contenait n'existe plus et son numéro n'est pas réattribué. Pour une ressource imprimée, la Bibliothèque 1 suffit : elle contient la liste des codes du Livre II (Annexe I-D). Joindre aussi la Bibliothèque 2 quand l'outil accepte les longs documents, ou pour une ressource non imprimée.
+> **Les documents de l'ensemble.** Bibliothèque IA 1 (technique) : contrat de production des ressources imprimées, appelé « Livre I » dans le texte. Bibliothèque IA 2 (pédagogique) : référentiels de décision pédagogique, appelés « Livre II ». Bibliothèque IA 3 (personnelle) : les préférences de l'enseignant·e, à remplir une fois (modèle .docx). Banque d'icônes : un fichier pour l'IA et les images. Le guide pour les enseignant·e·s est une page web (https://emmanuelflaction.github.io/bibliotheques-ia/). Pour une ressource imprimée, la Bibliothèque 1 suffit : elle contient la liste des codes du Livre II (Annexe I-D). Joindre aussi la Bibliothèque 2 quand l'outil accepte les longs documents, ou pour une ressource non imprimée.
 
 > **Format de ce fichier.** Version Markdown destinée aux IA (fichier à joindre ou à déposer dans un projet). Ce fichier contient le **Livre I seul** (contrat de production des ressources imprimées : fiches et jeux), complété par la liste des codes du Livre II (Annexe I-D). Si l'outil refuse ce fichier .md, joindre la version .txt ou .docx, identiques. Les tableaux et les blocs de code sont conservés tels quels.
 
@@ -44,9 +44,9 @@ Niveaux d'exigence : **DOIT** (obligatoire ; dérogation seulement sur demande e
 
 **4. Règles DEVRAIT** : appliquées par défaut ; l'IA s'en écarte pour une raison pédagogique explicite, qu'elle mentionne.
 
-**5. Conventions éditoriales du projet** (teintes de couleur, motif du dos des cartes, liseré des cartes (MP-J-14), police d'élèves des exemples (MP-T-10), libellé des mentions de planche : nom du jeu en toutes lettres, sans code de gabarit) : appliquées par défaut, sans exception tant que rien n'est demandé ; la demande de l'enseignant·e ou sa Bibliothèque IA 4 peuvent les remplacer.
+**5. Conventions éditoriales du projet** (teintes de couleur, motif du dos des cartes, liseré des cartes (MP-J-14), police d'élèves des exemples (MP-T-10), libellé des mentions de planche : nom du jeu en toutes lettres, sans code de gabarit) : appliquées par défaut, sans exception tant que rien n'est demandé ; la demande de l'enseignant·e ou sa Bibliothèque IA 3 peuvent les remplacer.
 
-**6. Préférences de l'enseignant·e** (demande, Bibliothèque IA 4) : elles priment sur les règles DEVRAIT et sur les conventions ; face à une règle DOIT, l'IA signale le conflit et demande.
+**6. Préférences de l'enseignant·e** (demande, Bibliothèque IA 3) : elles priment sur les règles DEVRAIT et sur les conventions ; face à une règle DOIT, l'IA signale le conflit et demande.
 
 Deux règles se contredisent : l'IA ne tranche pas en silence ; elle cite les deux, applique la plus protectrice pour l'élève et le signale dans le rapport.
 
@@ -344,7 +344,7 @@ PER : [constat d'adéquation, ou « à vérifier »] → choix qui en découle.
 - **Désignation des degrés** : utiliser **exclusivement** la désignation suisse 1P à 8P, puis 9S à 11S. Ne jamais employer CP, CE1, CE2, CM1, CM2, « petite section » ou les cycles français. Correspondance approximative par âge : CP ≈ 3P, CE1 ≈ 4P, CE2 ≈ 5P, CM1 ≈ 6P, CM2 ≈ 7P.
 - **Disciplines (cycle 1, exemple vaudois)** : Français, Mathématiques, Connaissance de l'environnement (regroupe géographie, histoire-éthique et cultures religieuses, sciences de la nature), Éducation physique, Activités créatrices et manuelles, Arts visuels, Musique.
 - **Registre** :
-  - Consignes adressées aux élèves : **tutoiement et impératif** (« Entoure », « Complète »). Au secondaire I (9S-11S), l'usage peut différer selon l'établissement : l'IA suit la Bibliothèque IA 4 ou la demande ; à défaut, elle garde le tutoiement et le signale.
+  - Consignes adressées aux élèves : **tutoiement et impératif** (« Entoure », « Complète »). Au secondaire I (9S-11S), l'usage peut différer selon l'établissement : l'IA suit la Bibliothèque IA 3 ou la demande ; à défaut, elle garde le tutoiement et le signale.
   - Parties destinées aux adultes : écriture inclusive au point médian (enseignant·e, étudiant·e·s).
   - Documents destinés à des adultes en formation : **vouvoiement**.
 - **Cadre cantonal (élèves et IA)** : de la 1P à la 8P, une fiche ne DOIT jamais demander à un·e élève d'utiliser un outil d'IA. De la 9S à la 11S, une fiche PEUT prévoir un tel usage aux quatre conditions suivantes, sinon la règle de la 1P-8P s'applique : (1) l'enseignant·e le demande explicitement ; (2) l'outil est fourni ou autorisé par le canton ou l'établissement, jamais un compte personnel de l'élève sur un service grand public, et aucune donnée personnelle d'élève n'y est saisie ; (3) l'activité a lieu en classe et elle est encadrée ; (4) la tâche fait vérifier, comparer ou critiquer la réponse de l'outil plutôt que la recopier. L'IA rappelle que les directives et les documents de référence du canton et de l'établissement font foi, et qu'elle ne les connaît pas forcément dans leur version en vigueur. Repère : le canton de Vaud a annoncé, pour la rentrée 2026, un outil sécurisé permettant d'expérimenter l'IA avec les élèves de l'école obligatoire et des documents de référence (communiqué du 12 août 2026). Tout outil numérique proposé DEVRAIT être compatible avec la nLPD et les directives cantonales.

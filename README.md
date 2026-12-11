@@ -16,7 +16,7 @@ Des « bibliothèques » à joindre à une IA générative pour lui faire produi
 
 | Dossier | Contenu |
 |---|---|
-| `bibliotheques` | Bibliothèque IA 1 (technique), Bibliothèque IA 2 (pédagogique), Bibliothèque IA 4 (modèle personnel à remplir), panoramas des modèles ; dans `bibliotheques/modules`, la Bibliothèque IA 1 découpée en modules à joindre selon la tâche (à l'essai : leur effet sur les réponses des IA n'est pas encore mesuré) |
+| `bibliotheques` | Bibliothèque IA 1 (technique), Bibliothèque IA 2 (pédagogique), Bibliothèque IA 3 (modèle personnel à remplir), panoramas des modèles ; dans `bibliotheques/modules`, la Bibliothèque IA 1 découpée en modules à joindre selon la tâche (à l'essai : leur effet sur les réponses des IA n'est pas encore mesuré) |
 | `modeles` | Modèles Word de jeux à remplir, en noir et blanc et en couleur |
 | `planches` | Planches et exemples prêts à imprimer (PDF) |
 | `icones` | Banque d'icônes en noir et blanc (licence CC0, voir le fichier de licence du dossier) |
