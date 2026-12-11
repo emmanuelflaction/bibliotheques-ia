@@ -44,6 +44,13 @@ p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 12px 28px; border-radius: 14px; border: 2px solid var(--accent);
   background: var(--accent); color: var(--accent-encre); font-weight: 700; font-size: 1.1rem; cursor: pointer; text-decoration: none; }
 .btn.second { background: var(--papier); color: var(--accent); }
+.btn { transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.btn:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 68%, var(--encre)); border-color: color-mix(in srgb, var(--accent) 68%, var(--encre)); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn.second:not(:disabled):hover { background: var(--accent-pale); color: var(--accent); border-color: var(--accent); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.retour:hover { text-decoration: underline; }
+.lien:hover { text-decoration-thickness: 3px; }
+.nouveautes { margin: 10px 0 0; padding-left: 1.2em; } .nouveautes li { margin: 6px 0; }
 .lien { background: none; border: 0; padding: 6px 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
 .rang { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 /* accueil */
@@ -265,7 +272,7 @@ pre.demande { white-space: pre-wrap; background: var(--fond); border: 2px solid 
   <ul id="menu"></ul></div></nav>
 <div class="page">
   <main id="vue" class="vue" tabindex="-1"><h1>Composer un écosystème de ressources</h1><p>Un guide pour concevoir des jeux, des fiches et des supports à imprimer pour la classe, de la 1P à la 11S (école romande) : améliorer une ressource existante, en créer une nouvelle avec une IA générative, composer une séquence de ressources reliées, ou télécharger des modèles prêts à l’emploi.</p><noscript><p>Ce guide a besoin de JavaScript pour composer les demandes à l’IA. Sans JavaScript, les bibliothèques, les modèles Word et les planches à imprimer restent disponibles dans le <a href="https://github.com/emmanuelflaction/bibliotheques-ia">dépôt GitHub du projet</a>.</p></noscript></main>
-  <footer>Édition du 22&nbsp;novembre 2026 · Bibliothèques IA et guide&nbsp;: Emmanuel Flaction, HEP Vaud (UER MI).</footer>
+  <footer>Édition du 11&nbsp;décembre 2026 · Bibliothèques IA et guide&nbsp;: Emmanuel Flaction, HEP Vaud (UER MI).</footer>
 </div>
 <dialog id="grand"><button class="btn second" type="button" id="fermer">Fermer</button><img id="grand-img" alt=""></dialog>
 <script>
@@ -579,12 +586,10 @@ const VUES = {
     <div class="bloc" style="max-width:42em"><h2>L’auteur</h2>
       <p>Emmanuel Flaction est enseignant à la Haute école pédagogique du canton de Vaud (HEP Vaud, UER MI). Ses principaux champs d’activité sont l’éducation numérique (médias, usages du numérique, intelligence artificielle dans l’enseignement), l’ingénierie de formation et l’analyse de pratiques professionnelles.</p>
       <p>Les bibliothèques et ce guide sont développés avec l’assistance d’IA génératives (Claude et quelques autres). Les documents sont contrôlés à l’écran ; tous n’ont pas encore été expérimentés en classe.</p>
-      <p>C’est un projet personnel de l’auteur, et non une publication officielle de la HEP Vaud. Les classements et les démarches proposés s’appuient sur des travaux de recherche cités ; ce sont des propositions de conception, et non un modèle validé par des études.</p>
-      <p>Version : édition du 22 novembre 2026, la même pour le guide, les bibliothèques et les modèles.</p></div>
+      <p>C’est un projet personnel de l’auteur, et non une publication officielle de la HEP Vaud. Les classements et les démarches proposés s’appuient sur des travaux de recherche cités ; ce sont des propositions de conception, et non un modèle validé par des études.</p></div>
     <div class="bloc" style="max-width:42em"><h2>Droits d’utilisation</h2>
-      <p>Les bibliothèques, le guide, les modèles et les planches sont en accès libre, sous licence Creative Commons Attribution – Pas d’utilisation commerciale – Partage dans les mêmes conditions 4.0 (CC BY-NC-SA 4.0).</p>
-      <p>Vous pouvez les utiliser, les copier et les adapter pour votre classe ou vos formations, à trois conditions : citer l’auteur, ne pas en faire un usage commercial, et partager vos adaptations sous la même licence. Les icônes sont dans le domaine public (CC0).</p>
-      <div class="rang"><a class="btn second" href="https://creativecommons.org/licenses/by-nc-sa/4.0/fr/legalcode" target="_blank" rel="noopener">Lire le texte de la licence</a></div></div>
+      <p>Les bibliothèques, le guide, les modèles et les planches sont en accès libre, sous licence Creative Commons Attribution – Pas d’utilisation commerciale – Partage dans les mêmes conditions 4.0 (<a class="lien" href="https://creativecommons.org/licenses/by-nc-sa/4.0/fr/legalcode" target="_blank" rel="noopener" aria-label="CC BY-NC-SA 4.0, texte de la licence (nouvel onglet)" style="white-space:nowrap">CC BY-NC-SA 4.0</a>).</p>
+      <p>Vous pouvez les utiliser, les copier et les adapter pour votre classe ou vos formations, à trois conditions : citer l’auteur, ne pas en faire un usage commercial, et partager vos adaptations sous la même licence. Les icônes sont dans le domaine public (CC0).</p></div>
     <div class="bloc" style="max-width:42em"><h2>Participer</h2>
       <p>Il manque un modèle, ou vous en avez adapté un ? Déposez votre document ou votre idée, sans compte.</p>
       <div class="rang"><button class="btn" type="button" ${go({page: 'deposer'})}>Déposer un document ou une idée</button></div>
@@ -595,16 +600,16 @@ const VUES = {
       ${D.web ? `<p>Toutes les versions des bibliothèques et des modèles sont conservées sur GitHub.</p><div class="rang"><a class="btn second" href="${D.depot}" target="_blank" rel="noopener">Ouvrir le dépôt GitHub</a></div>` : ''}
       <p class="note">N’envoyez ni nom ni photo d’élève.</p></div>
     <div class="bloc" style="max-width:42em"><h2>Nouveautés</h2>
-      ${[['11 décembre 2026', 'Sur l’accueil, les bibliothèques IA 1, 2 et 4 se téléchargent directement. Nouvelle page « Déposer un document ou une idée », depuis les modèles et la page À propos : déposez, sans compte, un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée.'], ['8 décembre 2026', 'Plateaux de parcours redessinés, jamais en tableau : un serpent avec sa queue au départ et sa tête à l’arrivée, un chemin de cases rondes qui ondule, un circuit aux coins arrondis ; l’escargot ne change pas. Nouvelle forme : la grande spirale, un jeu de l’oie qui occupe toute la page, avec l’arrivée au centre (63 cases au cycle 3, comme le jeu traditionnel). Chaque forme existe pour les trois tranches d’âge, en noir et blanc et en couleur. Conjugaison : sur les cases et les cartes, le verbe à conjuguer s’écrit d’abord, à l’infinitif, puis le pronom entre parenthèses, par exemple « aller (vous) » ; l’élève écrit « vous allez ». Sur les dominos, la question garde la forme « nous (finir) ». Sur un plateau dont les cases portent un texte, le numéro de la case se place à part, dans une pastille au coin de la case.'],
-         ['29 novembre 2026', 'Composer une séquence : un champ facultatif « Temps prévu », transmis à l’IA. Avant de présenter le plan, l’IA indique ce qu’elle suppose sur votre classe, pour que vous le confirmiez ou le corrigiez ; elle signale aussi les étapes où l’organisation à expliquer pèse plus que la notion travaillée. Exemple commenté : un contrôle de plus avant la classe.'],
-         ['23 novembre 2026', 'Repères pédagogiques : transformer une ressource pour résoudre un problème ou répondre à un besoin de vos élèves (six besoins fréquents, cinq temps, quatre questions) ; la liste pour repérer les erreurs de l’IA, regroupée en huit ensembles à cocher ; titres revus. Menu : les mots principaux alignés sur une même ligne.'],
-         ['22 novembre 2026', 'Un menu par démarche : analyser, transformer ou créer une ressource, composer une séquence. Un accueil qui présente le guide en trois étapes. Rubrique « Repères pédagogiques », qui part des difficultés rencontrées en classe : avant de demander à l’IA, avant d’imprimer, un jeu pour apprendre, des règles du jeu précises, après la classe. Pour chaque jeu, ce qui le fait apprendre. Classes multi-âges dans les demandes. Mise en page : plus aucun chiffre ni signe seul en début ou en fin de ligne. Le bouton Retour du navigateur ramène à la page précédente du guide.'],
-         ['21 novembre 2026, révision d’ensemble', 'Quatre entrées selon votre besoin : améliorer une ressource que vous utilisez déjà, en créer une nouvelle, composer une séquence, explorer les modèles. Chaque fiche indique ce qui est disponible : modèle Word, exemple rempli, planche à imprimer, ou page produite par l’IA. La demande précise les fichiers à joindre, prévoit le cas d’un outil qui ne crée pas de fichier Word et demande à l’IA ce qu’elle a vérifié. Séquence : ressources en libre accès ou selon les observations, ce que vous observez et comment ajuster ; exemple commenté de bout en bout. Bibliothèques : en-tête simplifié, règles pour le secondaire I précisées. Page plus légère : les images se chargent à la demande.'],
-         ['21 novembre 2026', 'Exemples écrits en écriture d’élève (police GE Typo Libre) : l’élève distingue ce qui est donné de ce qui est montré en exemple. Liseré aussi sur les cartes dessinées : bataille, cartes à terminaisons, mots interdits, cartes-questions. Couverture du livret d’écriture : un cadre pour le prénom, sans ligne à remplir. Panoramas mis à jour. Non-lecteurs : plus de consigne écrite sur « Syllabes et sons », « Maisons des nombres » et la page-son, mais un exemple déjà fait. Cartes : liseré à coins arrondis et marge blanche, texte agrandi. Carte à pinces : numéro à gauche, question centrée en grand. Plateaux : « Départ » et « Arrivée » en grand. Conjugaison : « je (chanter) ». Trois affiches redessinées. Exemples de fiches en page pleine ; mots espacés pour l’exercice « Entourer » ; pictogramme de consigne qui montre le mot visé (par exemple « verbe » entouré). Jeunes élèves : en 1P et 2P, plus de ligne « Prénom » ni « Date », le prénom s’écrit au dos. Exemples de jeux plus variés : conjugaison, pluriels, contraires, synonymes, nature des mots, capitales. Aspect retravaillé : serpents et échelles, cherche et trouve, carte à pinces, loto, plateaux. Nouveau nom : « Composer un écosystème de ressources ». Nouvelle rubrique « Composer une séquence », qui relie plusieurs ressources et prépare une demande d’ensemble. Étoiles de difficulté en option dans la demande. Pictogrammes de consigne : un choix dans la demande les fait placer devant chaque consigne. Rubrique « Conseils » : règles du jeu, coopération, différenciation, grille avant le test en classe. Toutes les planches en couleur, treize exemples de jeux remplis de vrais contenus. Ce guide en ligne. Exemples en couleur des 27 formes de fiches et des 13 affiches. Couleur en option pour les jeux et pour les modèles Word. Lignes simples ou lignes d’écriture romandes, au choix, de la 1P à la 4P. Nouveaux supports : calendrier, horaire, livret à onglets, journal de classe, bande dessinée, exposé, maisons des nombres, quadrillage.'],
-         ['20 novembre 2026', 'Dix-huit nouveaux jeux, dont les puzzles, le mot mystère, la cocotte, l’horloge, le petit bac, les petits chevaux et le sudoku. Lignes d’écriture romandes, syllabes et sons. Panoramas composés de vraies pages.'],
-         ['19 novembre 2026', 'Grille d’alignement, serpents et échelles, bataille navale, roue de tirage. Quatre plateaux de parcours, dés à monter, dos de cartes à motif. Modèles Word à remplir.'],
-         ['2 novembre 2026', 'Mise à jour de la version 1.'], ['31 octobre 2026', 'Version 1 des bibliothèques.']]
-        .map(([d, t]) => `<div><h3>${d}</h3><p>${t}</p></div>`).join('')}</div>`,
+      <ul class="nouveautes">${[
+         ['11 décembre 2026', 'les bibliothèques se téléchargent depuis l’accueil ; nouvelle page pour déposer un document ou une idée, sans compte.'],
+         ['8 décembre 2026', 'plateaux de jeu de l’oie redessinés, dont une grande spirale.'],
+         ['29 novembre 2026', 'Composer une séquence : un champ « Temps prévu » ; l’IA dit d’abord ce qu’elle suppose sur votre classe.'],
+         ['22 et 23 novembre 2026', 'un menu par démarche et une rubrique « Repères pédagogiques ».'],
+         ['21 novembre 2026', 'révision d’ensemble : quatre entrées selon votre besoin, exemples en écriture d’élève.'],
+         ['19 et 20 novembre 2026', 'nouveaux jeux et modèles Word à remplir.'],
+         ['31 octobre 2026', 'version 1 des bibliothèques.']]
+        .map(([d, t]) => `<li><b>${d}</b> : ${t}</li>`).join('')}</ul>
+      ${D.web ? `<p><a class="lien" href="${D.depot}/blob/main/NOUVEAUTES.md" target="_blank" rel="noopener">Historique détaillé</a></p>` : ''}</div>`,
 
   conseils: () => `
     <h1 class="titre" style="--c:${rub('conseils').c}">${NOM_REPERES}</h1>
