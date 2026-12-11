@@ -5,7 +5,7 @@
 - Nouvelle édition, la même pour le guide, les bibliothèques et les modèles : elle reprend les changements des 29 novembre, 8 et 9 décembre 2026. Date mise à jour dans le pied de page du guide, en tête des bibliothèques IA 1 et 2 (.md, .txt, .docx) et dans les modules (outils/modules.py).
 - Accueil du guide : les bibliothèques IA 1, 2 et 4 se téléchargent directement, avec une phrase sur le rôle de chacune.
 - Nouvelle page du guide, « Déposer un document ou une idée », accessible depuis les modèles et la page À propos : un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée, sans compte. Les dépôts arrivent dans un dossier privé de l'auteur. Le service qui les reçoit est un script Google Apps Script (outils/depot/Code.gs).
-- Guide : les boutons réagissent au survol de la souris. Page À propos : le lien vers le texte de la licence est intégré à la phrase (il remplace le bouton) ; la ligne « Version » est retirée, la date d'édition figurant dans le pied de page.
+- Guide : les boutons réagissent au survol de la souris. Page À propos : les liens vers le texte de la licence et vers les versions conservées sont intégrés aux phrases (ils remplacent deux boutons, et le nom GitHub n'apparaît plus) ; la ligne « Version » est retirée, la date d'édition figurant dans le pied de page ; les nouveautés sont résumées en une ligne par date, avec un lien vers cet historique détaillé ; « Droits d'utilisation » passe en fin de page.
 
 ## 9 décembre 2026 (modèle de bibliothèque personnelle)
 
