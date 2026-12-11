@@ -1,7 +1,8 @@
 # Nouveautés
 
-## 11 décembre 2026 (zone de dépôt)
+## 11 décembre 2026 (zone de dépôt, bibliothèques sur l'accueil)
 
+- Accueil du guide : les bibliothèques IA 1, 2 et 4 se téléchargent directement, avec une phrase sur le rôle de chacune.
 - Nouvelle page du guide, « Déposer un document ou une idée », accessible depuis les modèles et la page À propos : un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée, sans compte. Les dépôts arrivent dans un dossier privé de l'auteur. Le service qui les reçoit est un script Google Apps Script (outils/depot/Code.gs).
 
 ## 9 décembre 2026 (modèle de bibliothèque personnelle)

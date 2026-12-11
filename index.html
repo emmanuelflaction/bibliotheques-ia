@@ -249,6 +249,10 @@ pre.demande { white-space: pre-wrap; background: var(--fond); border: 2px solid 
 .depot-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .depot-liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--fond); border-radius: 10px; padding: 8px 8px 8px 16px; overflow-wrap: anywhere; }
 .depot-liste .lien { padding: 6px 10px; }
+.biblios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17em, 100%), 1fr)); gap: 16px; }
+.biblio { background: var(--papier); border: 2px solid var(--trait); border-left: 8px solid var(--c); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.biblio h3 { font-size: 1.1rem; } .biblio p { color: var(--doux); }
+.biblio .rang { gap: 10px; margin-top: auto; } .biblio .btn { min-height: 44px; padding: 6px 16px; font-size: 1rem; }
 .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .rubrique[data-go*='"deposer"'] { border-style: dashed; border-color: color-mix(in srgb, var(--c) 60%, var(--trait)); }
 .depot .statut.erreur { color: #c0392b; }
@@ -476,6 +480,16 @@ const VUES = {
       <li><span class="num" aria-hidden="true">2</span><span><b>Copiez la demande</b> préparée et collez-la dans votre IA, avec <button class="lien" type="button" ${go({page: 'preparer'})}>la Bibliothèque IA 1</button>.</span></li>
       <li><span class="num" aria-hidden="true">3</span><span><b>Vérifiez</b> ce que l’IA a produit, puis imprimez.</span></li>
     </ol>
+    <h2>Les bibliothèques IA à télécharger</h2>
+    <div class="biblios">
+      <div class="biblio" style="--c:#0a5f70"><h3>Bibliothèque IA 1 — technique</h3><p>À joindre à chaque conversation : elle apprend à l’IA à dessiner chaque modèle.</p>
+        ${fichiers(D01, [['Bibliotheque-IA_1-technique_pour-IA_v1.md', '.md'], ['Bibliotheque-IA_1-technique_pour-IA_v1.txt', '.txt'], ['Bibliotheque-IA_1-technique_pour-IA_v1.docx', '.docx']])}</div>
+      <div class="biblio" style="--c:#8e5bd0"><h3>Bibliothèque IA 2 — pédagogique</h3><p>Facultative : elle aide l’IA à vous conseiller le type de ressource, si votre outil accepte les longs documents.</p>
+        ${fichiers(D02, [['Bibliotheque-IA_2-pedagogique_pour-IA_v1.md', '.md'], ['Bibliotheque-IA_2-pedagogique_pour-IA_v1.txt', '.txt'], ['Bibliotheque-IA_2-pedagogique_pour-IA_v1.docx', '.docx']])}</div>
+      <div class="biblio" style="--c:#e9a100"><h3>Bibliothèque IA 4 — personnelle</h3><p>Votre fiche, à remplir une fois : vos degrés, vos habitudes, votre matériel.</p>
+        ${fichiers(D04, [['Bibliotheque-IA_4-personnelle_MODELE_v1.docx', 'Modèle .docx']])}</div>
+    </div>
+    <p class="source">Quel format ? Le .md d’abord ; si votre outil le refuse, le .txt, puis le .docx. <button class="lien" type="button" ${go({page: 'preparer'})}>Comment préparer votre IA</button></p>
     <h2>Que souhaitez-vous faire ?</h2>
     <div class="entrees deux">
       <button class="entree" style="--c:#c2571a" type="button" ${go({page: 'analyser', code: null})}><span class="n">Analyser une ressource</span><span class="d">L’IA lit une fiche ou une ressource que vous utilisez déjà et vous remet un bref rapport : ce qu’elle en comprend, ce qui fonctionne, ce qui pourrait évoluer.</span></button>
@@ -581,7 +595,7 @@ const VUES = {
       ${D.web ? `<p>Toutes les versions des bibliothèques et des modèles sont conservées sur GitHub.</p><div class="rang"><a class="btn second" href="${D.depot}" target="_blank" rel="noopener">Ouvrir le dépôt GitHub</a></div>` : ''}
       <p class="note">N’envoyez ni nom ni photo d’élève.</p></div>
     <div class="bloc" style="max-width:42em"><h2>Nouveautés</h2>
-      ${[['11 décembre 2026', 'Nouvelle page « Déposer un document ou une idée », depuis les modèles et la page À propos : déposez, sans compte, un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée.'], ['8 décembre 2026', 'Plateaux de parcours redessinés, jamais en tableau : un serpent avec sa queue au départ et sa tête à l’arrivée, un chemin de cases rondes qui ondule, un circuit aux coins arrondis ; l’escargot ne change pas. Nouvelle forme : la grande spirale, un jeu de l’oie qui occupe toute la page, avec l’arrivée au centre (63 cases au cycle 3, comme le jeu traditionnel). Chaque forme existe pour les trois tranches d’âge, en noir et blanc et en couleur. Conjugaison : sur les cases et les cartes, le verbe à conjuguer s’écrit d’abord, à l’infinitif, puis le pronom entre parenthèses, par exemple « aller (vous) » ; l’élève écrit « vous allez ». Sur les dominos, la question garde la forme « nous (finir) ». Sur un plateau dont les cases portent un texte, le numéro de la case se place à part, dans une pastille au coin de la case.'],
+      ${[['11 décembre 2026', 'Sur l’accueil, les bibliothèques IA 1, 2 et 4 se téléchargent directement. Nouvelle page « Déposer un document ou une idée », depuis les modèles et la page À propos : déposez, sans compte, un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée.'], ['8 décembre 2026', 'Plateaux de parcours redessinés, jamais en tableau : un serpent avec sa queue au départ et sa tête à l’arrivée, un chemin de cases rondes qui ondule, un circuit aux coins arrondis ; l’escargot ne change pas. Nouvelle forme : la grande spirale, un jeu de l’oie qui occupe toute la page, avec l’arrivée au centre (63 cases au cycle 3, comme le jeu traditionnel). Chaque forme existe pour les trois tranches d’âge, en noir et blanc et en couleur. Conjugaison : sur les cases et les cartes, le verbe à conjuguer s’écrit d’abord, à l’infinitif, puis le pronom entre parenthèses, par exemple « aller (vous) » ; l’élève écrit « vous allez ». Sur les dominos, la question garde la forme « nous (finir) ». Sur un plateau dont les cases portent un texte, le numéro de la case se place à part, dans une pastille au coin de la case.'],
          ['29 novembre 2026', 'Composer une séquence : un champ facultatif « Temps prévu », transmis à l’IA. Avant de présenter le plan, l’IA indique ce qu’elle suppose sur votre classe, pour que vous le confirmiez ou le corrigiez ; elle signale aussi les étapes où l’organisation à expliquer pèse plus que la notion travaillée. Exemple commenté : un contrôle de plus avant la classe.'],
          ['23 novembre 2026', 'Repères pédagogiques : transformer une ressource pour résoudre un problème ou répondre à un besoin de vos élèves (six besoins fréquents, cinq temps, quatre questions) ; la liste pour repérer les erreurs de l’IA, regroupée en huit ensembles à cocher ; titres revus. Menu : les mots principaux alignés sur une même ligne.'],
          ['22 novembre 2026', 'Un menu par démarche : analyser, transformer ou créer une ressource, composer une séquence. Un accueil qui présente le guide en trois étapes. Rubrique « Repères pédagogiques », qui part des difficultés rencontrées en classe : avant de demander à l’IA, avant d’imprimer, un jeu pour apprendre, des règles du jeu précises, après la classe. Pour chaque jeu, ce qui le fait apprendre. Classes multi-âges dans les demandes. Mise en page : plus aucun chiffre ni signe seul en début ou en fin de ligne. Le bouton Retour du navigateur ramène à la page précédente du guide.'],
