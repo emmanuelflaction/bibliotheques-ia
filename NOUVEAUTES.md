@@ -1,5 +1,9 @@
 # Nouveautés
 
+## 11 décembre 2026 (zone de dépôt)
+
+- Nouvelle page du guide, « Déposer un document ou une idée », accessible depuis les modèles et la page À propos : un document à transformer en modèle, un modèle rempli ou adapté, ou une simple idée, sans compte. Les dépôts arrivent dans un dossier privé de l'auteur. Le service qui les reçoit est un script Google Apps Script (outils/depot/Code.gs).
+
 ## 9 décembre 2026 (modèle de bibliothèque personnelle)
 
 - Bibliothèque IA 4, modèle à remplir : depuis la première publication, les rubriques « Ma classe » et « Mise en page » contenaient des préférences déjà remplies (crochets non fermés) au lieu des exemples prévus. Les exemples d'origine sont rétablis ; le reste du modèle est inchangé.
